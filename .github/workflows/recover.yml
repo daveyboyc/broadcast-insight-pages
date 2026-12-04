@@ -1,24 +1,20 @@
-name: Index Broadcast Insight archive captures
+name: Retrieve outstanding artwork
 on:
   push:
-    branches: [recover-original-artwork]
+    branches: [recover-replay-assets]
 permissions:
   contents: write
 jobs:
-  index:
+  retrieve:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Record public CDX inventory
-        shell: bash
+      - run: python recovery/replay.py
+      - name: Preserve verified files
         run: |
-          set -eu
-          mkdir -p inventory
-          curl -fgLsS --retry 1 --max-time 90 'https://web.archive.org/cdx/search/cdx?url=broadcastinsight.com&matchType=domain&from=2011&to=2019&output=json&fl=timestamp,original,mimetype,statuscode,digest,length&showResumeKey=true' -o inventory/wayback-cdx.json
-          python -c 'import json; a=json.load(open("inventory/wayback-cdx.json")); assert a[0][0]=="timestamp"; print(len(a)-1,"records")'
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add inventory/wayback-cdx.json
-          git commit -m "Preserve Wayback Machine domain inventory, 2011–2019"
+          git add recovery/verified
+          git commit -m "Preserve verified original artwork and theme files"
           git push
