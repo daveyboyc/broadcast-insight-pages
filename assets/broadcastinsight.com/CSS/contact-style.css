@@ -1,0 +1,78 @@
+body {
+	color:#ff0000;
+	font-family:Arial, Helvetica, sans-serif;
+	font-size:12px;
+	padding-bottom:5px;
+}
+.TextBox {
+	FONT-WEIGHT: normal;
+	color:#777777;
+	FONT-STYLE: normal;
+	FONT-FAMILY: tahoma;
+	FONT-SIZE: 11px;
+	margin-left:3px;
+	margin-bottom:8px;
+	HEIGHT:22px;
+	width:212px;
+	border:1px solid #CCC;
+	padding:5px 0 0 5px;
+}
+.Labels {
+	color:#777777;
+	font-size:12px;
+	font-family: Arial, Helvetica, sans-serif;
+	margin-right:3px;
+}
+select {
+	FONT-WEIGHT: normal;
+	color:#777777;
+	FONT-FAMILY: tahoma;
+	margin-left:3px;
+	FONT-SIZE: 12px;
+	HEIGHT:28px;
+	width:219px;
+	border:1px solid #CCC;
+	padding-bottom:5px;
+	padding-top:5px;
+	margin-bottom:8px;
+}
+.Combo {
+	FONT-WEIGHT: normal;
+	color:#777777;
+	FONT-FAMILY: tahoma;
+	margin-left:3px;
+	FONT-SIZE: 12px;
+	HEIGHT:28px;
+	width:209px;
+	border:1px solid #CCC;
+	padding-bottom:5px;
+	padding-top:5px;
+	margin-bottom:8px;
+}
+.ButtonForm {
+	Height:26px;
+	width:62px;
+	border-style:solid;
+	border-color:#FFF;
+	border-width:1px;
+	Font-Size:12px;
+	color:#FFF;
+	background:url(../images/ftr-bar.jpg);
+	font-style:normal;
+	font-weight:bold;
+	font-family:Verdana;
+	padding-bottom:3px;
+}
+.Frmleft {
+	color:#000;
+	font-size:12px;
+	font-family: Arial, Helvetica, sans-serif;
+	text-align: left;
+}
+.Frmright {
+	color:#5d5d5d;
+	font-size:11px;
+	font-family:Verdana, Geneva, sans-serif;
+	text-align: right;
+	padding-bottom:3px;
+}

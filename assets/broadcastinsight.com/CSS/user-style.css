@@ -1,0 +1,132 @@
+@charset "utf-8";
+/* CSS Document */
+body {
+	margin:0px;
+	padding:0px;
+	background:url(../images/line-bg.jpg);
+}
+p {margin:0; padding:0}
+.toplogobg{
+	background:url(../images/top-bg-bar.jpg);
+	height:111px;
+}
+.topnavbg{
+	background:url(../images/nav-bg.jpg);
+	height:32px;
+}
+.right-Banner{
+	background:	#FFF;
+/*	background:url(../images/banner-write-contact.jpg) no-repeat;*/
+	width:306px;
+}
+.ftr-bar{
+	background:url(../images/ftr-bar.jpg);
+	height:38px;
+}
+.ftr-txt{
+	font-family:Verdana, Geneva, sans-serif;
+	font-size:11px;
+	color:#d5d5d5;
+}
+.ftr-txt a{
+	font-family:Verdana, Geneva, sans-serif;
+	font-size:11px;
+	color:#d5d5d5;
+	text-decoration:none;
+}
+.ftr-txt a:hover{
+	font-family:Verdana, Geneva, sans-serif;
+	font-size:11px;
+	color:#FFF;
+	text-decoration:underline;
+}
+.rightRegTxt{
+	font-family:Verdana, Geneva, sans-serif;
+	font-size:11px;
+	color:#5d5d5d;
+	line-height:16px;
+	text-align:justify;
+}
+.regTxt{
+	font-family:Verdana, Geneva, sans-serif;
+	font-size:12px;
+	color:#5d5d5d;
+	line-height:16px;
+	text-align:justify;
+}
+.headregTxt{
+	font-family:Verdana, Geneva, sans-serif;
+	font-size:18px;
+	font-weight:bold;
+	color:#5d5d5d;
+	line-height:20px;
+	text-align:justify;
+}
+.contactRightTxt{
+	font-family:Verdana, Geneva, sans-serif;
+	font-size:12px;
+	color:#939393;
+}
+.contactRightTxt a{
+	font-family:Verdana, Geneva, sans-serif;
+	font-size:12px;
+	color:#939393;
+	text-decoration:none;
+}
+.contactRightTxt a:hover{
+	font-family:Verdana, Geneva, sans-serif;
+	font-size:12px;
+	color:#FFF;
+	text-decoration:none;
+}
+.main-Banner{
+	background:url(../images/main-banner.jpg) no-repeat;
+	height:197px;
+	width:604px;
+}
+.bannerHead{
+	font-family:Verdana, Geneva, sans-serif;
+	font-size:22px;
+	font-weight:bold;
+	color:#003e69;
+	text-transform:uppercase;
+}
+.bannerSubHead{
+	font-family:Verdana, Geneva, sans-serif;
+	font-size:17px;
+	font-weight:bold;
+	color:#0099d5;
+	text-transform:uppercase;
+}
+.servicesSubHead{
+	font-family:"Times New Roman", Times, serif;
+	font-size:17px;
+	font-weight:bold;
+	color:#0053a6;
+}
+.contactbg{
+	background:url(../images/con-pag-bg.jpg);
+}
+
+#txtLogin{
+	padding:0px;
+	margin:0px;
+	width:240px;
+	height:20px;
+}
+#txtPassword{
+	padding:0px;
+	margin:0px;
+	width:240px;
+	height:20px;
+}
+
+.leftShade{
+	background:url(../images/Left-Shade.png);
+	width:20px;
+}
+.rightShade{
+	background:url(../images/Right-Shade.png);
+	width:20px;
+}
+
