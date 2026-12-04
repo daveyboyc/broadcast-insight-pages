@@ -1,29 +1,24 @@
-name: Retrieve indexed Wayback artwork
+name: Index Broadcast Insight archive captures
 on:
   push:
     branches: [recover-original-artwork]
-permissions: {}
+permissions:
+  contents: write
 jobs:
-  recover:
+  index:
     runs-on: ubuntu-latest
-    timeout-minutes: 7
+    timeout-minutes: 5
     steps:
-      - name: Fetch exact archival captures
+      - uses: actions/checkout@v4
+      - name: Record public CDX inventory
         shell: bash
         run: |
-          mkdir -p recovered
-          while read -r filename url; do
-            if curl -fLsS --max-time 25 --retry 1 "$url" -o "recovered/$filename"; then
-              file "recovered/$filename"
-            fi
-            sleep 2
-          done <<'URLS'
-          early-logo.jpg https://web.archive.org/web/20150802022650id_/http://broadcastinsight.com/images/logo.jpg
-          wp-logo.jpg https://web.archive.org/web/20161124013931id_/http://www.broadcastinsight.com/wordpress/wp-content/uploads/2015/08/logo.jpg
-          burbank.jpg https://web.archive.org/web/20161123200742id_/http://www.broadcastinsight.com/wordpress/wp-content/uploads/2015/08/burbank-blackwhite.jpg
-          early.css https://web.archive.org/web/20150802022604id_/http://broadcastinsight.com/CSS/user-style.css
-          URLS
-      - uses: actions/upload-artifact@v4
-        with:
-          name: wayback-originals
-          path: recovered
+          set -eu
+          mkdir -p inventory
+          curl -fgLsS --retry 1 --max-time 90 'https://web.archive.org/cdx/search/cdx?url=broadcastinsight.com&matchType=domain&from=2011&to=2019&output=json&fl=timestamp,original,mimetype,statuscode,digest,length&showResumeKey=true' -o inventory/wayback-cdx.json
+          python -c 'import json; a=json.load(open("inventory/wayback-cdx.json")); assert a[0][0]=="timestamp"; print(len(a)-1,"records")'
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add inventory/wayback-cdx.json
+          git commit -m "Preserve Wayback Machine domain inventory, 2011–2019"
+          git push
