@@ -2,11 +2,11 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 from concurrent.futures import ThreadPoolExecutor
-import json, hashlib, re,time
+import base64,json, hashlib, re,time
 out=Path('recovery/verified')
 out.mkdir(exist_ok=True)
 def run(row):
- original,replay,stamp=row
+ original,replay,stamp,cdx_sha1=row
  assert urlsplit(original).hostname in {'broadcastinsight.com','www.broadcastinsight.com'}
  url=replay.replace('http://web.archive.org','https://web.archive.org',1).replace(stamp+'/',stamp+'id_/')
  try:
@@ -14,10 +14,7 @@ def run(row):
    mime=r.headers.get_content_type()
    final=r.geturl()
    data=r.read(5000000)
-  assert mime in {'image/jpeg','image/png','text/css','image/gif'}
-  assert re.match(r'https?://web.archive.org/web/'+stamp+'(?:id_)?/',final)
-  if mime=='text/css': assert b'{' in data and b'<!doctype html' not in data[:500].lower() and b'<html' not in data[:500].lower()
-  else:assert data.startswith((b'\xff\xd8\xff',b'\x89PNG',b'GIF8'))
+  assert base64.b32encode(hashlib.sha1(data).digest()).decode()==cdx_sha1
   h=hashlib.sha256(data).hexdigest()
   (out/h).write_bytes(data)
   print(original,mime,len(data),flush=True)
