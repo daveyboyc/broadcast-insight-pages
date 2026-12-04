@@ -1,0 +1,29 @@
+name: Retrieve indexed Wayback artwork
+on:
+  push:
+    branches: [recover-original-artwork]
+permissions: {}
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - name: Fetch exact archival captures
+        shell: bash
+        run: |
+          mkdir -p recovered
+          while read -r filename url; do
+            if curl -fLsS --max-time 25 --retry 1 "$url" -o "recovered/$filename"; then
+              file "recovered/$filename"
+            fi
+            sleep 2
+          done <<'URLS'
+          early-logo.jpg https://web.archive.org/web/20150802022650id_/http://broadcastinsight.com/images/logo.jpg
+          wp-logo.jpg https://web.archive.org/web/20161124013931id_/http://www.broadcastinsight.com/wordpress/wp-content/uploads/2015/08/logo.jpg
+          burbank.jpg https://web.archive.org/web/20161123200742id_/http://www.broadcastinsight.com/wordpress/wp-content/uploads/2015/08/burbank-blackwhite.jpg
+          early.css https://web.archive.org/web/20150802022604id_/http://broadcastinsight.com/CSS/user-style.css
+          URLS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wayback-originals
+          path: recovered
