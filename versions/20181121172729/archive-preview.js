@@ -23,6 +23,12 @@ if (toggle && menu) {
     toggle.setAttribute('aria-expanded', String(expanded));
   }
   toggle.addEventListener('click', () => setExpanded(!menu.classList.contains('in')));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.classList.contains('in')) {
+      setExpanded(false);
+      toggle.focus();
+    }
+  });
   menu.addEventListener('click', event => {
     if (event.target.closest('a[href]')) setExpanded(false);
   });

@@ -7,3 +7,12 @@
 .fadein-slider.playing .slide-item.current {
   opacity: 1;
 }
+@media (min-width: 768px) {
+  #site-navigation .archive-menu-entry { display: none; }
+}
+@media (max-width: 767px) {
+  #site-navigation.in {
+    height: auto;
+    max-height: none;
+  }
+}
