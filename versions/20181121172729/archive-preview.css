@@ -16,3 +16,9 @@
     max-height: none;
   }
 }
+/* The archived markup supplies 84 without CSS units for the round features. */
+.sow-features-list .sow-icon-container.sow-container-round {
+  font-size: 84px;
+  width: 84px;
+  height: 84px;
+}
