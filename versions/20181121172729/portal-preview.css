@@ -1,0 +1,23 @@
+/* Archive reading stylesheet, created for the preview. Original portal CSS is missing. */
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f6;color:#203239;font:1rem/1.55 Arial,Helvetica,sans-serif}
+body>header,.html5header{background:#fff;border-bottom:3px solid #194969;padding:10px max(5vw,calc((100vw - 56rem)/2))}
+.logolink{display:inline-block;vertical-align:middle}.logolink img{display:block;width:150px;height:auto}
+.content{width:min(90%,56rem);margin:2rem auto;background:white;border:1px solid #d3dce0;padding:clamp(1.2rem,4vw,3.25rem)}
+#titlebox{border-bottom:2px solid #2d5870;padding-bottom:1rem}
+.title,h1{font:bold clamp(1.55rem,3.5vw,2.5rem)/1.16 Georgia,serif;color:#16394f;margin:0 0 .35em}
+.date,time,.html5time,.showinfo{font-weight:bold;color:#3f5864}
+#playerandlink{background:#edf2f4;padding:.8rem 1rem;margin:1.5rem 0;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+#player,#videoerrmsg:empty,.clear:empty{display:none}
+a{color:#124e74;text-underline-offset:.16em}
+.purchaselink[href]{font-weight:bold}.purchaselink:not([href]){display:none}
+article,.html5article{font:1.125rem/1.72 Georgia,serif;max-width:68ch;overflow-wrap:anywhere}
+article time,.html5time,.showinfo,.viewershipdata{font-family:Arial,Helvetica,sans-serif}
+.viewershipdata{display:flex;flex-wrap:wrap;gap:1rem 2rem;margin:1rem 0 1.4rem;padding:.8rem 0;border-block:1px solid #d9e1e4;list-style:none;font-size:.9rem;color:#304953}
+.hiliteword{background:#fff0be;color:#242b2f}.articlenote{display:block;margin-top:1em}
+form{max-width:38rem}input,select,textarea{max-width:100%;font:inherit}textarea{width:100%;min-height:4rem}
+input:not([type=checkbox]),select,textarea{padding:.4rem .55rem;margin:.25rem 0 .6rem;border:1px solid #a9b3b7;border-radius:3px}
+input:disabled,textarea:disabled,select:disabled{color:#54636b;background:#f4f6f7}
+body>footer,.html5footer{width:min(90%,56rem);margin:1rem auto;font:14px/1.6 Arial,sans-serif}.contactlink{margin-right:1rem}
+.preview-note{font:14px/1.5 Arial,sans-serif;color:#465e67;margin:0}
+:focus-visible{outline:3px solid #e56c29;outline-offset:3px}
