@@ -1,30 +1,49 @@
-// Follow the ten-second interval of the archived Zerif homepage slideshow.
-const photos = document.querySelectorAll('.homepage-frames img');
+const previewMovie = document.querySelector('.homepage-frames video');
 const playback = document.querySelector('#playback');
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-let current = 0;
-let timer;
+const secondsPerPhoto = 10;
 
-function advancePhoto() {
-  document.querySelector('.homepage-frames .previous')?.classList.remove('previous');
-  photos[current].classList.replace('showing', 'previous');
-  photos[current].setAttribute('aria-hidden', 'true');
-  current = (current + 1) % photos.length;
-  photos[current].classList.add('showing');
-  photos[current].removeAttribute('aria-hidden');
+function updatePlaybackLabel() {
+  playback.textContent = previewMovie.paused ? 'Play slideshow' : 'Pause slideshow';
 }
 
-function play(enabled) {
-  window.clearInterval(timer);
-  timer = enabled ? window.setInterval(advancePhoto, 10000) : undefined;
-  playback.textContent = enabled ? 'Pause slideshow' : 'Play slideshow';
+function startPlayback() {
+  // Browsers that block autoplay can still start playback from the Play button.
+  previewMovie.play().catch(updatePlaybackLabel);
 }
 
-playback.addEventListener('click', () => play(timer === undefined));
-document.querySelector('#advance').addEventListener('click', () => {
-  advancePhoto();
-  if (timer !== undefined) play(true);
+previewMovie.addEventListener('play', updatePlaybackLabel);
+previewMovie.addEventListener('pause', updatePlaybackLabel);
+playback.addEventListener('click', () => {
+  if (previewMovie.paused) startPlayback();
+  else previewMovie.pause();
 });
-motion.addEventListener('change', () => play(!motion.matches));
-document.querySelector('.slide-controls').hidden = false;
-play(!motion.matches);
+document.querySelector('#advance').addEventListener('click', () => {
+  const next = (Math.floor(previewMovie.currentTime / secondsPerPhoto) + 1) * secondsPerPhoto;
+  previewMovie.currentTime = next >= previewMovie.duration ? 0 : next;
+});
+motion.addEventListener('change', () => {
+  if (motion.matches) previewMovie.pause();
+  else startPlayback();
+});
+async function loadPreview() {
+  const source = previewMovie.dataset.movie;
+  if (location.protocol === 'file:') {
+    previewMovie.src = source;
+  } else {
+    // A complete local clip also supports Next on servers without byte ranges.
+    try {
+      const response = await fetch(source);
+      if (!response.ok) throw new Error('Preview unavailable');
+      previewMovie.src = URL.createObjectURL(await response.blob());
+    } catch {
+      previewMovie.src = source;
+    }
+  }
+  previewMovie.addEventListener('loadedmetadata', () => {
+    document.querySelector('.slide-controls').hidden = false;
+    updatePlaybackLabel();
+    if (!motion.matches) startPlayback();
+  }, {once: true});
+}
+loadPreview();

@@ -21,11 +21,10 @@ iframe{width:100%;height:265px;background:white;border:1px solid var(--line);mar
 a:focus-visible{outline:3px solid #c46037;outline-offset:3px}
 @media(max-width:760px){.hero,.split,.records{grid-template-columns:1fr}.mast .wrap{align-items:flex-start;flex-direction:column}.mast nav{font-size:.9rem;gap:.85rem}.hero{gap:2rem}.split,.records{gap:1.5rem}.source{padding-left:1rem}.choices{gap:.3rem}iframe{height:320px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.homepage-frames{display:grid;background:#fff;border:1px solid var(--line)}
-.homepage-frames img{grid-area:1/1;display:block;width:100%;height:auto;border:0;opacity:0;transition:opacity 2s ease-in-out}
-.homepage-frames .previous{opacity:1;z-index:1}.homepage-frames .showing{opacity:1;z-index:2}
+.homepage-frames{display:block;background:#fff;border:1px solid var(--line)}
+.homepage-frames video,.homepage-frames img{display:block;width:100%;height:auto;border:0}
 .slide-controls:not([hidden]){display:flex;gap:.45rem;margin-top:.65rem}
 .slide-controls button{font:inherit;font-size:.85rem;color:var(--ink);border:1px solid var(--line);background:white;padding:.35rem .7rem;cursor:pointer}
 .slide-controls button:hover{border-color:var(--ink)}
 .slide-controls button:focus-visible{outline:3px solid #c46037;outline-offset:2px}
-@media(prefers-reduced-motion:reduce){.homepage-frames img{transition:none}}
+
