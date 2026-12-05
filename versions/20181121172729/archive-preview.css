@@ -1,0 +1,9 @@
+/* Preview playback of the captured Zerif slider. */
+.fadein-slider .slide-item {
+  opacity: 0;
+  transition: opacity 2s ease-in-out;
+}
+.fadein-slider:not(.playing) .slide-item:first-child,
+.fadein-slider.playing .slide-item.current {
+  opacity: 1;
+}
