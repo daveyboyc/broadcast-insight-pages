@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="2 10 256 44" width="256" height="44" role="img" aria-label="Westminster City Council">
+  <g fill="none" stroke="#00263e" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M12 15h30M15 15v29M22.5 15v29M30 15v29M37.5 15v29M15 23h22.5M15 31h22.5M15 39h22.5"/>
+    <path d="M15 44l3.75 5 3.75-5M22.5 44l3.75 5 3.75-5M30 44l3.75 5 3.75-5" stroke-width="1.8"/>
+    <path d="M12 15c-2.5 2-4 6-4 11M42 15c2.5 2 4 6 4 11" stroke="#b73e12" stroke-width="1.6"/>
+  </g>
+  <text x="58" y="31" fill="#00263e" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="600" letter-spacing="-0.2">City of Westminster</text>
+  <text x="59" y="47" fill="#465c66" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" letter-spacing="2.1">WESTMINSTER CITY COUNCIL</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="2 10 220 42" width="220" height="42" role="img" aria-label="Consolidated PR">
+  <g fill="#142a39">
+    <rect x="6" y="13" width="6" height="32" rx="1"/>
+    <rect x="15" y="19" width="6" height="26" rx="1" fill="#00667d"/>
+    <rect x="24" y="25" width="6" height="20" rx="1" fill="#b73e12"/>
+  </g>
+  <text x="42" y="33" fill="#142a39" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18.5" font-weight="700" letter-spacing="1.8">CONSOLIDATED</text>
+  <text x="43" y="47" fill="#465c66" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="3.2">PUBLIC RELATIONS</text>
+</svg>

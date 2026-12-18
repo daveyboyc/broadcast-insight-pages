@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 8 168 44" width="168" height="44" role="img" aria-label="Ceres PR">
+  <g transform="translate(8,10)">
+    <path d="M18 36C7 34 3 23 7 12c11-2 22 2 24 13-3 7-8 11-13 11z" fill="#2c8c56"/>
+    <path d="M11 31C15 23 21 17 28 13" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <text x="50" y="39" fill="#1a2b25" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="-0.6">ceres</text>
+  <text x="129" y="39" fill="#2c8c56" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="600" letter-spacing="1.2">PR</text>
+</svg>
