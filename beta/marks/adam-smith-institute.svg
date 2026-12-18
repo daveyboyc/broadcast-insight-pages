@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 6 180.3 48" width="180" height="48" role="img" aria-label="Adam Smith Institute">
+  <rect x="6" y="10" width="40" height="40" rx="2" fill="#0f2a43"/>
+  <rect x="6" y="45" width="40" height="5" rx="1" fill="#9e1b32"/>
+  <text x="26" y="34" text-anchor="middle" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-size="15.5" font-weight="700" letter-spacing="1.2">ASI</text>
+  <text x="58" y="29" fill="#0f2a43" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="600" letter-spacing="-0.2">Adam Smith</text>
+  <text x="59" y="45" fill="#9e1b32" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="3.4">INSTITUTE</text>
+</svg>
