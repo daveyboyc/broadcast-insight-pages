@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1b3a4f"/>
+      <stop offset="100%" stop-color="#0d202d"/>
+    </linearGradient>
+    <linearGradient id="reel" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#cfd8dc"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0%" stop-color="#f36e21"/>
+      <stop offset="100%" stop-color="#d94414"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <circle cx="32" cy="30" r="20" fill="url(#reel)"/>
+  <circle cx="32" cy="18.5" r="4.3" fill="#e04f1a"/>
+  <circle cx="43" cy="27.5" r="4.3" fill="#e04f1a"/>
+  <circle cx="38.5" cy="40" r="4.3" fill="#e04f1a"/>
+  <circle cx="25.5" cy="40" r="4.3" fill="#e04f1a"/>
+  <circle cx="21" cy="27.5" r="4.3" fill="#e04f1a"/>
+  <circle cx="32" cy="30" r="3.4" fill="#142a39"/>
+  <path d="M11 45c7-5 15-4.5 24-2.5 8.5 1.8 14.5 1.2 19-4.5 1.4 3.4.3 7.6-3.2 10.6-5.2 4.3-13.2 4.4-21.5 2.4-7.4-1.8-13.2-2.2-18.3 1.4z" fill="url(#ribbon)"/>
+</svg>
