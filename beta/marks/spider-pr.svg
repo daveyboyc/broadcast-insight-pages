@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 8 196 42" width="196" height="42" role="img" aria-label="Spider PR">
+  <g transform="translate(8,9)" stroke="#cc2229" stroke-width="2" fill="none" stroke-linecap="round">
+    <circle cx="19" cy="20" r="6" fill="#cc2229"/>
+    <path d="M19 6v28M5 20h28M9 10l20 20M29 10L9 30"/>
+    <circle cx="19" cy="20" r="14" stroke="#14191f" stroke-width="1.5" stroke-dasharray="4 3"/>
+  </g>
+  <text x="52" y="36" fill="#14191f" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="800" letter-spacing="2.2">SPIDER</text>
+  <text x="167" y="36" fill="#cc2229" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="1.2">PR</text>
+</svg>
