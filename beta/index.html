@@ -10,8 +10,8 @@
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="stylesheet" href="beta.css">
-  <link rel="stylesheet" href="campaign.css?v=3">
-  <script defer src="campaign.js?v=2"></script>
+  <link rel="stylesheet" href="campaign.css?v=4">
+  <script defer src="campaign.js?v=3"></script>
   <script defer src="../tour/homepage-preview.js"></script>
 </head>
 <body>
@@ -41,50 +41,40 @@
           <h2 id="clients-title">Who we worked with.</h2>
           <p>PR agencies, press offices and in-house communications teams used Broadcast Insight for campaign monitoring, alerts and individual clips.</p>
         </div>
-        <div class="clients-toolbar">
-          <div class="client-filters" role="group" aria-label="Filter organisations by type">
-            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All <span>23</span></button>
-            <button type="button" class="filter-btn" data-filter="comms" aria-pressed="false">Communications <span>17</span></button>
-            <button type="button" class="filter-btn" data-filter="agency" aria-pressed="false">PR agencies <span>6</span></button>
-          </div>
-          <div class="rail-controls" hidden>
-            <button type="button" class="rail-btn" data-dir="-1" aria-label="Scroll clients left">←</button>
-            <button type="button" class="rail-btn" data-dir="1" aria-label="Scroll clients right">→</button>
-            <button type="button" class="rail-toggle" aria-pressed="false">Pause</button>
-          </div>
+        <div class="rail-controls" hidden>
+          <button type="button" class="rail-btn" data-dir="-1" aria-label="Scroll clients left">←</button>
+          <button type="button" class="rail-btn" data-dir="1" aria-label="Scroll clients right">→</button>
+          <button type="button" class="rail-toggle" aria-pressed="false">Pause</button>
         </div>
       </div>
       <div class="marks-viewport">
         <div class="marks-rail" tabindex="0" role="region" aria-label="Client logos carousel">
           <ul class="marks-track">
-            <li class="mark-card" data-group="comms"><img src="marks/paddy.jpg" alt="Paddy Power" decoding="async"><span class="mark-type">Communications</span></li>
-            <li class="mark-card" data-group="comms"><img src="marks/allianz.svg" alt="Allianz" decoding="async"><span class="mark-type">Communications</span></li>
-            <li class="mark-card" data-group="comms"><img src="marks/universal-music.svg" alt="Universal Music" decoding="async"><span class="mark-type">Communications</span></li>
-            <li class="mark-card" data-group="comms"><img src="marks/museum.svg?v=2" alt="Science Museum" class="mark-compact" decoding="async"><span class="mark-type">Communications</span></li>
-            <li class="mark-card" data-group="comms"><img src="marks/abta.svg" alt="ABTA" class="mark-compact" decoding="async"><span class="mark-type">Communications</span></li>
-            <li class="mark-card" data-group="comms"><img src="marks/westminster.svg" alt="Westminster City Council" decoding="async"><span class="mark-type">Communications</span></li>
-            <li class="mark-card" data-group="comms"><img src="marks/uk-space-agency.png" alt="UK Space Agency" decoding="async"><span class="mark-type">Communications</span></li>
-            <li class="mark-card" data-group="agency"><img src="marks/blue-rubicon.svg" alt="Blue Rubicon" decoding="async"><span class="mark-type">PR agency</span></li>
-            <li class="mark-card" data-group="comms"><img src="marks/foster-partners.svg" alt="Foster + Partners" decoding="async"><span class="mark-type">Communications</span></li>
-            <li class="mark-card" data-group="agency"><img src="marks/taylor-herring.svg" alt="Taylor Herring" decoding="async"><span class="mark-type">PR agency</span></li>
-            <li class="mark-card" data-group="comms"><img src="marks/wetherspoon.svg" alt="J D Wetherspoon" decoding="async"><span class="mark-type">Communications</span></li>
-            <li class="mark-card" data-group="agency"><img src="marks/ceres-pr.svg" alt="Ceres PR" decoding="async"><span class="mark-type">PR agency</span></li>
-            <li class="mark-card" data-group="comms"><img src="marks/adam-smith-institute.svg" alt="Adam Smith Institute" decoding="async"><span class="mark-type">Communications</span></li>
-            <li class="mark-card" data-group="comms"><img src="marks/york.svg?v=2" alt="University of York" decoding="async"><span class="mark-type">Communications</span></li>
-            <li class="mark-card" data-group="comms"><img src="marks/kings.svg" alt="King’s College London" class="mark-badge" decoding="async"><span class="mark-type">Communications</span></li>
-            <li class="mark-card" data-group="comms"><img src="marks/isd.png" alt="Institute for Strategic Dialogue" decoding="async"><span class="mark-type">Communications</span></li>
-            <li class="mark-card" data-group="agency"><img src="marks/apollo-pr.svg" alt="Apollo PR" decoding="async"><span class="mark-type">PR agency</span></li>
-            <li class="mark-card" data-group="agency"><img src="marks/consolidated-pr.svg" alt="Consolidated PR" decoding="async"><span class="mark-type">PR agency</span></li>
-            <li class="mark-card" data-group="agency"><img src="marks/spider-pr.svg" alt="Spider PR" decoding="async"><span class="mark-type">PR agency</span></li>
-            <li class="mark-card" data-group="comms"><span class="wordmark wordmark-serif"><strong>Tourism Ireland</strong></span><span class="mark-type">Communications</span></li>
-            <li class="mark-card" data-group="comms"><span class="wordmark wordmark-sans"><strong>Hong Kong</strong><small>Tourism Board</small></span><span class="mark-type">Communications</span></li>
-            <li class="mark-card" data-group="comms"><span class="wordmark wordmark-serif"><strong>Derby College</strong></span><span class="mark-type">Communications</span></li>
-            <li class="mark-card" data-group="comms"><span class="wordmark wordmark-sans"><strong>Doncaster</strong><small>Council</small></span><span class="mark-type">Communications</span></li>
+            <li class="mark-card"><img src="marks/paddy.jpg" alt="Paddy Power" decoding="async"><span class="mark-type">Communications</span></li>
+            <li class="mark-card"><img src="marks/allianz.svg" alt="Allianz" decoding="async"><span class="mark-type">Communications</span></li>
+            <li class="mark-card"><img src="marks/universal-music.svg" alt="Universal Music" decoding="async"><span class="mark-type">Communications</span></li>
+            <li class="mark-card"><img src="marks/museum.svg?v=2" alt="Science Museum" class="mark-compact" decoding="async"><span class="mark-type">Communications</span></li>
+            <li class="mark-card"><img src="marks/abta.svg" alt="ABTA" class="mark-compact" decoding="async"><span class="mark-type">Communications</span></li>
+            <li class="mark-card"><img src="marks/westminster.svg" alt="Westminster City Council" decoding="async"><span class="mark-type">Communications</span></li>
+            <li class="mark-card"><img src="marks/uk-space-agency.png" alt="UK Space Agency" decoding="async"><span class="mark-type">Communications</span></li>
+            <li class="mark-card"><img src="marks/blue-rubicon.svg" alt="Blue Rubicon" decoding="async"><span class="mark-type">PR agency</span></li>
+            <li class="mark-card"><img src="marks/foster-partners.svg" alt="Foster + Partners" decoding="async"><span class="mark-type">Communications</span></li>
+            <li class="mark-card"><img src="marks/taylor-herring.svg" alt="Taylor Herring" decoding="async"><span class="mark-type">PR agency</span></li>
+            <li class="mark-card"><img src="marks/wetherspoon.svg" alt="J D Wetherspoon" decoding="async"><span class="mark-type">Communications</span></li>
+            <li class="mark-card"><img src="marks/ceres-pr.svg" alt="Ceres PR" decoding="async"><span class="mark-type">PR agency</span></li>
+            <li class="mark-card"><img src="marks/adam-smith-institute.svg" alt="Adam Smith Institute" decoding="async"><span class="mark-type">Communications</span></li>
+            <li class="mark-card"><img src="marks/york.svg?v=2" alt="University of York" decoding="async"><span class="mark-type">Communications</span></li>
+            <li class="mark-card"><img src="marks/kings.svg" alt="King’s College London" class="mark-badge" decoding="async"><span class="mark-type">Communications</span></li>
+            <li class="mark-card"><img src="marks/isd.png" alt="Institute for Strategic Dialogue" decoding="async"><span class="mark-type">Communications</span></li>
+            <li class="mark-card"><img src="marks/apollo-pr.svg" alt="Apollo PR" decoding="async"><span class="mark-type">PR agency</span></li>
+            <li class="mark-card"><img src="marks/consolidated-pr.svg" alt="Consolidated PR" decoding="async"><span class="mark-type">PR agency</span></li>
+            <li class="mark-card"><img src="marks/spider-pr.svg" alt="Spider PR" decoding="async"><span class="mark-type">PR agency</span></li>
+            <li class="mark-card"><span class="wordmark wordmark-serif"><strong>Tourism Ireland</strong></span><span class="mark-type">Communications</span></li>
+            <li class="mark-card"><span class="wordmark wordmark-sans"><strong>Hong Kong</strong><small>Tourism Board</small></span><span class="mark-type">Communications</span></li>
+            <li class="mark-card"><span class="wordmark wordmark-serif"><strong>Derby College</strong></span><span class="mark-type">Communications</span></li>
+            <li class="mark-card"><span class="wordmark wordmark-sans"><strong>Doncaster</strong><small>Council</small></span><span class="mark-type">Communications</span></li>
           </ul>
         </div>
-      </div>
-      <div class="wrap clients-foot">
-        <small>Apollo PR arranged monitoring for the Institute for Strategic Dialogue. Both organisations are included. Drag, swipe or use the arrows to browse all 23 organisations.</small>
       </div>
     </section>
 
