@@ -8,7 +8,7 @@
   // ---------- 1. Original-site window ----------
   var browser = document.querySelector('[data-browser]');
   if (browser) {
-    var SITE_BASE = '../versions/20181121172729/';
+    var SITE_BASE = 'versions/20181121172729/'; // relative to the homepage at the site root
     var DESKTOP_WIDTH = 1280; // width the 2018 site was designed for
     var frame = browser.querySelector('[data-frame]');
     var viewport = browser.querySelector('[data-viewport]');
