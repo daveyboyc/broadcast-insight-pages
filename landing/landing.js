@@ -1,7 +1,9 @@
 /* Broadcast Insight landing page behaviour.
    1. The "original site" window: a same-origin iframe of the restored 2018 site, drawn at its real
       1280px desktop width and scaled to fit, with back / reload / page tabs and an expand mode.
-   2. The showreel: a poster with one play button; the 19 MB video only loads once asked for. */
+   2. The showreel: a poster with one play button; the 19 MB video only loads once asked for.
+   3. "See it in action": pick a broadcast from the report, then view its email alert or its
+      coverage page, each with the playable clip. */
 (function () {
   'use strict';
 
@@ -92,6 +94,89 @@
     backdrop.addEventListener('click', function () { setExpanded(false); });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && browser.classList.contains('is-expanded')) setExpanded(false);
+    });
+  }
+
+  // ---------- 3. See it in action: report → email alert → coverage page ----------
+  // Figures, times and transcripts come from the February 2013 Paddy Power monitoring report
+  // (report rows 186, 102 and 459); "start" is where the quoted passage begins in each clip.
+  var STATIONS = {
+    wqad: { station: 'WQAD · ABC', where: 'WQAD · ABC · Davenport, IA', programme: 'ABC World News With Diane Sawyer',
+            date: '12 February 2013', aired: '12 Feb 2013 · 17:41:26', sent: '12 Feb 2013, 17:41', time: '17:41:26', viewers: '30,522', length: '00:34', start: 3.7,
+            transcript: '… taking bets. cardinal marc ouellet who would be the first north american pope. >> just ahead of cardinal …' },
+    wway: { station: 'WWAY · ABC', where: 'WWAY · ABC · Wilmington, NC', programme: 'WWAY News Channel 3 at 5:30',
+            date: '12 February 2013', aired: '12 Feb 2013 · 17:56:14', sent: '12 Feb 2013, 17:56', time: '17:56:14', viewers: '5,925', length: '00:14', start: 4.6,
+            transcript: '… the new pope has to make clear he is the pastor of the universal church. not just the bishop of rome. it might be sacred but it’s …' },
+    wjbk: { station: 'WJBK · FOX', where: 'WJBK · FOX · Detroit, MI', programme: 'TMZ',
+            date: '18 February 2013', aired: '18 Feb 2013 · 04:19:57', sent: '18 Feb 2013, 04:19', time: '04:19:57', viewers: '31,137', length: '00:11', start: 2.4,
+            transcript: '… church instead of the other way around. >> we got to bet on who’ll be the next pope.' }
+  };
+  var demo = document.querySelector('.demo');
+  if (demo) {
+    var current = 'wqad';
+    var picks = Array.prototype.slice.call(demo.querySelectorAll('[data-station]'));
+    var tabsEls = Array.prototype.slice.call(demo.querySelectorAll('[data-demo-tab]'));
+    var videos = Array.prototype.slice.call(demo.querySelectorAll('[data-video]'));
+    var covMedia = demo.querySelector('.cov-media');
+    var download = demo.querySelector('[data-download]');
+    var pauseAll = function () { videos.forEach(function (v) { v.pause(); }); };
+
+    // Swap every [data-f] field and both players to the chosen broadcast.
+    var showStation = function (key) {
+      var s = STATIONS[key]; if (!s) return;
+      current = key;
+      pauseAll();
+      demo.querySelectorAll('[data-f]').forEach(function (el) { el.textContent = s[el.dataset.f]; });
+      videos.forEach(function (v) {
+        v.poster = 'beta/media/' + key + '.jpg';
+        v.querySelector('[data-src]').src = 'beta/media/' + key + '.mp4';
+        v.querySelector('[data-track]').src = 'beta/media/' + key + '.vtt';
+        v.load(); // pick up the new source; preload="none" keeps this from downloading yet
+      });
+      covMedia.classList.remove('is-playing');
+      download.href = 'beta/media/' + key + '.mp4';
+      picks.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.station === key)); });
+    };
+    picks.forEach(function (b) { b.addEventListener('click', function () { showStation(b.dataset.station); }); });
+
+    var showTab = function (name) {
+      pauseAll();
+      tabsEls.forEach(function (t) {
+        var on = t.dataset.demoTab === name;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+    };
+    tabsEls.forEach(function (t, i) {
+      t.addEventListener('click', function () { showTab(t.dataset.demoTab); });
+      // Arrow keys move between tabs, as screen-reader users expect of a tab list.
+      t.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        var next = tabsEls[(i + (e.key === 'ArrowRight' ? 1 : tabsEls.length - 1)) % tabsEls.length];
+        next.focus(); showTab(next.dataset.demoTab);
+      });
+    });
+
+    // "Play this passage": start the clip where the quoted transcript begins.
+    demo.querySelectorAll('[data-jump]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var v = demo.querySelector('[data-video="' + btn.dataset.jump + '"]');
+        var go = function () { v.currentTime = STATIONS[current].start; v.play(); };
+        if (v.readyState >= 1) go(); else { v.addEventListener('loadedmetadata', go, { once: true }); v.load(); }
+        if (btn.dataset.jump === 'coverage') covMedia.classList.add('is-playing');
+      });
+    });
+    // Coverage page: a thumbnail with a big play button until the clip is started.
+    demo.querySelector('[data-cov-play]').addEventListener('click', function () {
+      covMedia.classList.add('is-playing');
+      var v = covMedia.querySelector('video'); v.play(); v.focus();
+    });
+    covMedia.querySelector('video').addEventListener('play', function () { covMedia.classList.add('is-playing'); });
+
+    // Links elsewhere on the page ("See an alert", "See a coverage page") open the right view.
+    document.querySelectorAll('[data-demo-open]').forEach(function (a) {
+      a.addEventListener('click', function () { showTab(a.dataset.demoOpen); });
     });
   }
 
