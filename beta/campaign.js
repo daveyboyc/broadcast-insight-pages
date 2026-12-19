@@ -73,13 +73,14 @@
   if (!rail || !track || !controls) return;
 
   const originals = [...track.children];
-  for (const img of track.querySelectorAll('img')) img.draggable = false;
+  for (const el of track.querySelectorAll('img, a')) el.draggable = false;
 
   const clones = originals.map(item => {
     const clone = item.cloneNode(true);
     clone.setAttribute('aria-hidden', 'true');
     clone.dataset.clone = 'true';
-    for (const img of clone.querySelectorAll('img')) img.draggable = false;
+    for (const el of clone.querySelectorAll('img, a')) el.draggable = false;
+    for (const link of clone.querySelectorAll('a')) link.tabIndex = -1;
     track.appendChild(clone);
     return clone;
   });
@@ -88,7 +89,10 @@
   let userPaused = reducedMotion.matches;
   let hovered = false;
   let focused = false;
+  let pointerDown = false;
   let dragging = false;
+  let suppressClick = false;
+  let activePointerId = null;
   let touching = false;
   let dragStartX = 0;
   let dragStartScroll = 0;
@@ -145,26 +149,46 @@
 
   rail.addEventListener('pointerdown', e => {
     if (e.pointerType !== 'mouse' || e.button !== 0) return;
-    dragging = true;
+    pointerDown = true;
+    dragging = false;
+    suppressClick = false;
+    activePointerId = e.pointerId;
     dragStartX = e.clientX;
     dragStartScroll = rail.scrollLeft;
-    rail.classList.add('is-dragging');
-    rail.setPointerCapture(e.pointerId);
   });
   rail.addEventListener('pointermove', e => {
+    if (!pointerDown || e.pointerId !== activePointerId) return;
+    const dx = e.clientX - dragStartX;
+    if (!dragging && Math.abs(dx) > 6) {
+      dragging = true;
+      suppressClick = true;
+      rail.classList.add('is-dragging');
+      rail.setPointerCapture(e.pointerId);
+    }
     if (!dragging) return;
-    rail.scrollLeft = dragStartScroll - (e.clientX - dragStartX);
+    rail.scrollLeft = dragStartScroll - dx;
     floatScroll = rail.scrollLeft;
   });
   function stopDrag(e) {
-    if (!dragging) return;
-    dragging = false;
-    rail.classList.remove('is-dragging');
-    if (rail.hasPointerCapture(e.pointerId)) rail.releasePointerCapture(e.pointerId);
-    floatScroll = rail.scrollLeft;
+    if (!pointerDown || e.pointerId !== activePointerId) return;
+    pointerDown = false;
+    activePointerId = null;
+    if (dragging) {
+      dragging = false;
+      rail.classList.remove('is-dragging');
+      if (rail.hasPointerCapture(e.pointerId)) rail.releasePointerCapture(e.pointerId);
+      floatScroll = rail.scrollLeft;
+      setTimeout(() => { suppressClick = false; }, 0);
+    }
   }
   rail.addEventListener('pointerup', stopDrag);
   rail.addEventListener('pointercancel', stopDrag);
+  rail.addEventListener('click', e => {
+    if (!suppressClick) return;
+    e.preventDefault();
+    e.stopPropagation();
+    suppressClick = false;
+  }, true);
 
   rail.addEventListener('scroll', () => {
     if (!canLoop()) return;
@@ -184,7 +208,7 @@
   window.addEventListener('resize', updateControls);
 
   function tick(now) {
-    if (lastTime && !userPaused && !hovered && !focused && !dragging && !touching && canLoop()) {
+    if (lastTime && !userPaused && !hovered && !focused && !pointerDown && !dragging && !touching && canLoop()) {
       const dt = Math.min((now - lastTime) / 1000, 0.1);
       if (Math.abs(rail.scrollLeft - floatScroll) > 4) floatScroll = rail.scrollLeft;
       floatScroll += 38 * dt;
