@@ -246,3 +246,25 @@ body.has-expanded { overflow: hidden; }
   .expand-btn { padding: 0 9px; }
   .expand-btn [data-expand-label] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 }
+
+/* A real coverage alert (Nov 2014): reproduces the original email template, Verdana, rust title,
+   thumbnail cell on the left; set slightly larger than the original 8pt so it stays readable. */
+.original { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 32px 48px; align-items: center; margin-top: clamp(48px, 6vw, 72px); padding-top: clamp(40px, 5vw, 56px); border-top: 1px solid #e6eaee; }
+@media (min-width: 980px) { .original { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.35fr); } }
+.original-copy { display: flex; flex-direction: column; gap: 14px; }
+.original-copy h3 { font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15; font-weight: 700; }
+.original-copy p { color: var(--muted); font-size: 17px; }
+.original-mail { margin: 0; border: 1px solid var(--line); border-radius: 14px; background: #fff; box-shadow: 0 18px 48px rgba(15,42,61,.10); overflow: hidden; }
+.original-mail-chrome { display: flex; justify-content: space-between; padding: 10px 18px; background: #eef1f4; border-bottom: 1px solid var(--line); font-size: 12px; font-weight: 600; color: var(--subtle); }
+.bi-alert { padding: 18px 22px 8px; font: 13px/1.5 Verdana, Arial, "Times New Roman", sans-serif; color: #000; }
+.bi-alert-title { text-align: center; font-size: 18px; color: #b75e48; border-bottom: 1px solid grey; padding-bottom: 4px; margin-bottom: 12px; }
+.bi-alert-row { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 16px; align-items: start; }
+.bi-alert-text p { margin: 0 0 10px; }
+.bi-alert-play { display: block; margin-top: 4px; font-size: 10px; color: #000060; }
+.bi-thumb { position: relative; aspect-ratio: 4 / 3; display: grid; place-items: center; padding: 18px 18px 34px; background: linear-gradient(160deg, #e9edf2, #cfd8e1); border: 1px solid #b9c4cf; }
+.bi-thumb img { max-width: 100%; max-height: 52px; }
+.bi-thumb-strip { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; padding: 4px 8px; background: #0b2a4a; color: #fff; font-size: 10px; letter-spacing: .06em; }
+.bi-alert-foot { margin-top: 6px; padding: 10px 0 12px; border-top: 1px solid grey; text-align: center; font-size: 11px; }
+.bi-alert-foot span { color: midnightblue; text-decoration: underline; }
+.original-mail figcaption { padding: 12px 18px; border-top: 1px solid #eef2f6; font-size: 13px; color: var(--subtle); }
+@media (max-width: 560px) { .bi-alert-row { grid-template-columns: 1fr; } .bi-alert-thumb { max-width: 200px; } }
