@@ -70,15 +70,21 @@
   const track = section.querySelector('.marks-track');
   const controls = section.querySelector('.rail-controls');
   const toggle = section.querySelector('.rail-toggle');
-  const filterButtons = [...section.querySelectorAll('.filter-btn')];
   if (!rail || !track || !controls) return;
 
   const originals = [...track.children];
   for (const img of track.querySelectorAll('img')) img.draggable = false;
 
+  const clones = originals.map(item => {
+    const clone = item.cloneNode(true);
+    clone.setAttribute('aria-hidden', 'true');
+    clone.dataset.clone = 'true';
+    for (const img of clone.querySelectorAll('img')) img.draggable = false;
+    track.appendChild(clone);
+    return clone;
+  });
+
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let activeFilter = 'all';
-  let clones = [];
   let userPaused = reducedMotion.matches;
   let hovered = false;
   let focused = false;
@@ -89,64 +95,26 @@
   let floatScroll = 0;
   let lastTime = 0;
 
-  function clearClones() {
-    for (const c of clones) c.remove();
-    clones = [];
-  }
-
-  function ensureClones() {
-    if (clones.length || activeFilter !== 'all') return;
-    clones = originals.map(item => {
-      const clone = item.cloneNode(true);
-      clone.setAttribute('aria-hidden', 'true');
-      clone.dataset.clone = 'true';
-      for (const img of clone.querySelectorAll('img')) img.draggable = false;
-      track.appendChild(clone);
-      return clone;
-    });
-  }
-
   function loopSpan() {
-    if (!clones.length) return 0;
-    return clones[0].offsetLeft - originals[0].offsetLeft;
+    return clones.length ? clones[0].offsetLeft - originals[0].offsetLeft : 0;
   }
 
   function canLoop() {
-    return activeFilter === 'all' && clones.length > 0 && rail.scrollWidth > rail.clientWidth + 4;
+    return clones.length > 0 && rail.scrollWidth > rail.clientWidth + 4;
   }
 
   function updateControls() {
-    const overflows = rail.scrollWidth > rail.clientWidth + 4;
+    const overflows = canLoop();
     controls.hidden = !overflows;
-    const loopable = canLoop();
-    toggle.hidden = !loopable;
+    toggle.hidden = !overflows;
     toggle.textContent = userPaused ? 'Play' : 'Pause';
     toggle.setAttribute('aria-pressed', String(userPaused));
-  }
-
-  function applyFilter(filter) {
-    activeFilter = filter;
-    for (const btn of filterButtons) {
-      btn.setAttribute('aria-pressed', String(btn.dataset.filter === filter));
-    }
-    clearClones();
-    for (const item of originals) {
-      item.hidden = filter !== 'all' && item.dataset.group !== filter;
-    }
-    if (filter === 'all') ensureClones();
-    rail.scrollLeft = 0;
-    floatScroll = 0;
-    updateControls();
-  }
-
-  for (const btn of filterButtons) {
-    btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
   }
 
   for (const arrow of section.querySelectorAll('.rail-btn')) {
     arrow.addEventListener('click', () => {
       const dir = Number(arrow.dataset.dir);
-      const card = originals.find(el => !el.hidden);
+      const card = originals[0];
       const step = (card ? card.offsetWidth + 14 : 232) * 2;
       if (canLoop()) {
         userPaused = true;
@@ -228,6 +196,6 @@
     requestAnimationFrame(tick);
   }
 
-  applyFilter('all');
+  updateControls();
   requestAnimationFrame(tick);
 })();
