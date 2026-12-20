@@ -3,7 +3,9 @@
       1280px desktop width and scaled to fit, with back / reload / page tabs and an expand mode.
    2. The showreel: a poster with one play button; the 19 MB video only loads once asked for.
    3. "See it in action": pick a broadcast from the report, then view its email alert or its
-      coverage page, each with the playable clip. */
+      coverage page, each with the playable clip.
+   4. Real coverage alerts: tabs switch between the Channel 4 News and Sky News alerts; the
+      Channel 4 thumbnail opens and plays its recovered clip. */
 (function () {
   'use strict';
 
@@ -177,6 +179,38 @@
     // Links elsewhere on the page ("See an alert", "See a coverage page") open the right view.
     document.querySelectorAll('[data-demo-open]').forEach(function (a) {
       a.addEventListener('click', function () { showTab(a.dataset.demoOpen); });
+    });
+  }
+
+  // ---------- 4. Real coverage alerts: switch alert; the Channel 4 thumbnail plays its clip ----------
+  var alertTabs = Array.prototype.slice.call(document.querySelectorAll('[data-alert-tab]'));
+  var c4Video = document.querySelector('[data-c4-video]');
+  var c4Clip = document.querySelector('[data-c4-clip]');
+  var showAlert = function (name) {
+    if (c4Video) c4Video.pause();
+    alertTabs.forEach(function (t) {
+      var on = t.dataset.alertTab === name;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  };
+  alertTabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { showAlert(t.dataset.alertTab); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var next = alertTabs[(i + (e.key === 'ArrowRight' ? 1 : alertTabs.length - 1)) % alertTabs.length];
+      next.focus(); showAlert(next.dataset.alertTab);
+    });
+  });
+  // "(click to play)", as in the original emails: open the clip under the alert and start it.
+  var c4Play = document.querySelector('[data-c4-play]');
+  if (c4Play && c4Video) {
+    c4Play.addEventListener('click', function () {
+      c4Clip.hidden = false;
+      var p = c4Video.play();
+      if (p && p.catch) p.catch(function () { /* blocked: native controls remain */ });
+      c4Video.focus();
     });
   }
 
