@@ -21,3 +21,12 @@ input:disabled,textarea:disabled,select:disabled{color:#54636b;background:#f4f6f
 body>footer,.html5footer{width:min(90%,56rem);margin:1rem auto;font:14px/1.6 Arial,sans-serif}.contactlink{margin-right:1rem}
 .preview-note{font:14px/1.5 Arial,sans-serif;color:#465e67;margin:0}
 :focus-visible{outline:3px solid #e56c29;outline-offset:3px}
+
+/* Clip thumbnail on coverage pages: stands in for the unarchived player (logo + station strip). */
+.clip-thumb{position:relative;margin:0;flex:0 0 100%;width:100%;max-width:480px;aspect-ratio:16/9;overflow:hidden;background:#0b2a4a;border:1px solid #8a99a8;box-sizing:border-box}
+.clip-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.clip-thumb-lower{position:absolute;left:12px;bottom:36px;display:flex;flex-direction:column;padding:5px 10px;background:rgba(255,255,255,.94);color:#0b2a4a;font:13px/1.25 Arial,sans-serif}
+.clip-thumb-lower b{font-size:15px}
+.clip-thumb-play{position:absolute;top:42%;left:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(15,42,61,.55)}
+.clip-thumb-play::after{content:'';position:absolute;left:21px;top:16px;border:11px solid transparent;border-left:17px solid #fff;border-right:0}
+.clip-thumb-strip{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:6px 10px;background:#0b2a4a;color:#fff;font:12px/1.2 Arial,sans-serif;letter-spacing:.06em}
