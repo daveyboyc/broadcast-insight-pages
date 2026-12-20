@@ -274,3 +274,11 @@ body.has-expanded { overflow: hidden; }
 .bi-alert-foot span { color: midnightblue; text-decoration: underline; }
 .original-mail figcaption { padding: 12px 18px; border-top: 1px solid #eef2f6; font-size: 13px; color: var(--subtle); }
 @media (max-width: 560px) { .bi-alert-row { grid-template-columns: 1fr; } .bi-alert-thumb { max-width: 200px; } }
+
+/* Real coverage alerts: tabs to switch alert, a playable thumbnail, and the clip opening under the row. */
+.alert-tabs { align-self: flex-start; margin-top: 6px; }
+.original-panels { min-width: 0; }
+.bi-thumb-real { display: block; width: 100%; padding: 0; cursor: pointer; font: inherit; }
+.bi-thumb-real:hover .tv-play, .bi-thumb-real:focus-visible .tv-play { background: var(--accent); }
+.bi-alert-clip { margin: 4px 0 12px; }
+.bi-alert-clip video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }

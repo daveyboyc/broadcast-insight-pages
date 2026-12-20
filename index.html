@@ -16,8 +16,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="landing/landing.css?v=8">
-  <script defer src="landing/landing.js?v=6"></script>
+  <link rel="stylesheet" href="landing/landing.css?v=9">
+  <script defer src="landing/landing.js?v=7"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -206,11 +206,46 @@
              thumbnail cell holds a stand-in built from the client's logo; the caption says so. -->
         <div class="original">
           <div class="original-copy">
-            <span class="eyebrow">A real coverage alert</span>
-            <h3>King’s College London on Sky News, as it landed in the inbox.</h3>
-            <p>This is an original alert email from November 2014, in its own layout and wording. A thumbnail of the broadcast sat beside the transcript, and a click played the clip.</p>
+            <span class="eyebrow">Real coverage alerts</span>
+            <h3>Coverage alerts, as they landed in the inbox.</h3>
+            <p>Each alert named the monitored term, the station and the airtime, with a thumbnail of the broadcast beside the transcript. A click played the clip.</p>
+            <div class="demo-tabs alert-tabs" role="tablist" aria-label="Choose an alert">
+              <button type="button" role="tab" id="atab-c4" aria-controls="alert-c4" aria-selected="true" data-alert-tab="c4">Channel 4 News · 2013</button>
+              <button type="button" role="tab" id="atab-sky" aria-controls="alert-sky" aria-selected="false" tabindex="-1" data-alert-tab="sky">Sky News · 2014</button>
+            </div>
           </div>
-          <figure class="original-mail">
+          <div class="original-panels">
+            <!-- Channel 4 News (12 Feb 2013): the only UK TV recording recovered from the old laptop.
+                 Real thumbnail and playable clip; shown by default. Swap the tabs' aria-selected/hidden
+                 to make the Sky News alert the default instead. -->
+            <figure class="original-mail" id="alert-c4" role="tabpanel" aria-labelledby="atab-c4">
+              <div class="original-mail-chrome" aria-hidden="true"><span>Inbox</span><span>12 Feb 2013</span></div>
+              <div class="bi-alert">
+                <div class="bi-alert-title">BROADCAST ALERT</div>
+                <div class="bi-alert-row">
+                  <div class="bi-alert-thumb">
+                    <button type="button" class="bi-thumb bi-thumb-real" data-c4-play aria-label="Play the Channel 4 News clip">
+                      <img src="beta/media/channel4.jpg" alt="">
+                      <span class="tv-play" aria-hidden="true"></span>
+                      <span class="bi-thumb-strip"><b>CHANNEL 4</b><span>12 FEB</span></span>
+                    </button>
+                    <span class="bi-alert-play">(click to play)</span>
+                  </div>
+                  <div class="bi-alert-text">
+                    <p><b>Paddy Power on Channel 4 - U.K. National</b><br>2/12/2013<br>Channel 4 News (News)</p>
+                    <p>[On screen: Paddy Power’s “Next Pope Betting” board in St Peter’s Square. Cardinal Marc Ouellet 7/2, Cardinal Francis Arinze 4, Cardinal Peter Turkson of Ghana 4, Cardinal Leonardo Sandri 7 ...]</p>
+                  </div>
+                </div>
+                <div class="bi-alert-clip" data-c4-clip hidden>
+                  <video data-c4-video controls playsinline preload="none" poster="beta/media/channel4.jpg" aria-label="Channel 4 News clip, Paddy Power in Rome, 12 February 2013">
+                    <source src="beta/media/channel4.mp4" type="video/mp4">
+                  </video>
+                </div>
+                <div class="bi-alert-foot">This is an Automated Alert Message - Please do not reply<br><span>Questions or Comments?</span></div>
+              </div>
+              <figcaption>Built in the original alert template from the recovered Channel 4 News recording of 12 February 2013, part of the Paddy Power campaign. The thumbnail and clip are real. The recording has no transcript, so the alert describes what’s on screen.</figcaption>
+            </figure>
+            <figure class="original-mail" id="alert-sky" role="tabpanel" aria-labelledby="atab-sky" hidden>
             <div class="original-mail-chrome" aria-hidden="true"><span>Inbox</span><span>20 Nov 2014</span></div>
             <div class="bi-alert">
               <div class="bi-alert-title">BROADCAST ALERT</div>
@@ -233,6 +268,7 @@
             </div>
             <figcaption>Original alert email, 20 November 2014. Recipient details are removed. The broadcast thumbnail and clip didn’t survive, so the thumbnail shown is a stand-in.</figcaption>
           </figure>
+          </div>
         </div>
       </div>
     </section>
