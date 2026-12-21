@@ -1,12 +1,20 @@
 // The archive is static. Only instrument its public presentation pages, never the embedded site.
 (() => {
   'use strict';
+  // For a deployment check, open the site with ?utm_source=posthog_test.
+  // Log status only, without printing event data, identifiers or configuration.
+  const campaign = new URLSearchParams(location.search);
+  const check = message => {
+    if (campaign.get('utm_source') === 'posthog_test') console.info('[BI analytics]', message);
+  };
   if (window.self !== window.top || window.posthog ||
       !['broadcastinsight.com', 'www.broadcastinsight.com'].includes(location.hostname) ||
-      navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return;
+      navigator.doNotTrack === '1' || navigator.globalPrivacyControl) {
+    check('Skipped by privacy, host or frame guard');
+    return;
+  }
 
   const configURL = new URL('public-env.json', document.currentScript.src);
-  const campaign = new URLSearchParams(location.search);
   const pending = [];
   let client;
   function track(event, properties = {}, options) {
@@ -17,6 +25,7 @@
   // Don't forward arbitrary URL parameters, referrer paths or any captured page text.
   function clean(payload) {
     if (!payload || (payload.event !== '$pageview' && !payload.event.startsWith('bi_'))) return null;
+    check('Preparing ' + payload.event);
     const props = payload.properties;
     props.site = 'broadcast_insight';
     props.$current_url = location.origin + location.pathname;
@@ -46,6 +55,7 @@
       save_campaign_params: false, save_referrer: false,
       before_send: clean,
       loaded(ph) {
+        check('SDK initialised');
         client = ph;
         ph.capture('$pageview', {
           $referring_domain: document.referrer ? new URL(document.referrer).hostname : '$direct'
@@ -61,12 +71,14 @@
     sdk.async = true;
     sdk.referrerPolicy = 'no-referrer';
     sdk.src = host.replace('.i.posthog.com', '-assets.i.posthog.com') + '/static/array.js';
+    sdk.onerror = () => check('SDK did not load');
+    sdk.onload = () => check('SDK script loaded');
     document.head.appendChild(sdk);
   }
 
   fetch(configURL).then(response => response.ok ? response.json() : null)
-    .then(config => { if (config) start(config); })
-    .catch(() => {}); // Analytics must never block the demo.
+    .then(config => { if (config) start(config); else check('Configuration unavailable'); })
+    .catch(() => check('Could not initialise analytics')); // Analytics must never block the demo.
 
   const station = () => document.querySelector('[data-station][aria-pressed="true"]')?.dataset.station;
   document.addEventListener('click', event => {
