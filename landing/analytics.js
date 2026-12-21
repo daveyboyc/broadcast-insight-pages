@@ -1,4 +1,4 @@
-// The archive is static. Only instrument its public presentation pages, never the embedded site.
+// Count standalone pages only. The landing page already measures its embedded archive controls.
 (() => {
   'use strict';
   // For a deployment check, open the site with ?utm_source=posthog_test.
@@ -28,6 +28,8 @@
     check('Preparing ' + payload.event);
     const props = payload.properties;
     props.site = 'broadcast_insight';
+    const version = location.pathname.match(/^\/versions\/(\d{14})\//);
+    if (version) props.archive_version = version[1];
     props.$current_url = location.origin + location.pathname;
     props.$pathname = location.pathname;
     props.$host = location.host;
@@ -95,7 +97,7 @@
       track('bi_archive_expanded');
     }
     if (el.tagName !== 'A' || el.origin !== location.origin) return;
-    if (['#product', '#case', '#clients', '#site'].includes(el.hash)) {
+    if (['#product', '#case', '#clients', '#site', '#focus', '#aboutus', '#subscribe', '#contact'].includes(el.hash)) {
       track('bi_section_clicked', { section: el.hash.slice(1) });
     } else if (/^\/(archive\.html|versions\/|tour\/|showcase\/|reconstruction\/)/.test(el.pathname)) {
       track('bi_archive_link_clicked', { destination: el.pathname }, { transport: 'sendBeacon' });
