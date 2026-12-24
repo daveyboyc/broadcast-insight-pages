@@ -2,7 +2,9 @@
    1. The "original site" window: a same-origin iframe of the restored 2018 site, drawn at its real
       1280px desktop width and scaled to fit, with back / reload / page tabs and an expand mode.
    2. The showreel: a poster with one play button; the 19 MB video only loads once asked for.
-   3. The coverage page: pick a broadcast to see its page with the playable clip. */
+   3. "See it in action": pick a broadcast from the report, then view its email alert or its
+      coverage page, each with the playable clip.
+   4. Client logos: one continuously moving line, with a pause button. */
 (function () {
   'use strict';
 
@@ -96,56 +98,87 @@
     });
   }
 
-  // ---------- 3. Coverage page ----------
+  // ---------- 3. See it in action: report → email alert → coverage page ----------
   // Figures, times and transcripts come from the February 2013 Paddy Power monitoring report
   // (report rows 186, 102 and 459); "start" is where the quoted passage begins in each clip.
   var STATIONS = {
-    wqad: { where: 'WQAD · ABC · Davenport, IA', programme: 'ABC World News With Diane Sawyer',
-            date: '12 February 2013', time: '17:41:26', viewers: '30,522', length: '00:34', start: 3.7,
+    wqad: { station: 'WQAD · ABC', where: 'WQAD · ABC · Davenport, IA', programme: 'ABC World News With Diane Sawyer',
+            date: '12 February 2013', aired: '12 Feb 2013 · 17:41:26', sent: '12 Feb 2013, 17:41', time: '17:41:26', viewers: '30,522', length: '00:34', start: 3.7,
             transcript: '… taking bets. cardinal marc ouellet who would be the first north american pope. >> just ahead of cardinal …' },
-    wway: { where: 'WWAY · ABC · Wilmington, NC', programme: 'WWAY News Channel 3 at 5:30',
-            date: '12 February 2013', time: '17:56:14', viewers: '5,925', length: '00:14', start: 4.6,
+    wway: { station: 'WWAY · ABC', where: 'WWAY · ABC · Wilmington, NC', programme: 'WWAY News Channel 3 at 5:30',
+            date: '12 February 2013', aired: '12 Feb 2013 · 17:56:14', sent: '12 Feb 2013, 17:56', time: '17:56:14', viewers: '5,925', length: '00:14', start: 4.6,
             transcript: '… the new pope has to make clear he is the pastor of the universal church. not just the bishop of rome. it might be sacred but it’s …' },
-    wjbk: { where: 'WJBK · FOX · Detroit, MI', programme: 'TMZ',
-            date: '18 February 2013', time: '04:19:57', viewers: '31,137', length: '00:11', start: 2.4,
+    wjbk: { station: 'WJBK · FOX', where: 'WJBK · FOX · Detroit, MI', programme: 'TMZ',
+            date: '18 February 2013', aired: '18 Feb 2013 · 04:19:57', sent: '18 Feb 2013, 04:19', time: '04:19:57', viewers: '31,137', length: '00:11', start: 2.4,
             transcript: '… church instead of the other way around. >> we got to bet on who’ll be the next pope.' }
   };
   var demo = document.querySelector('.demo');
   if (demo) {
     var current = 'wqad';
     var picks = Array.prototype.slice.call(demo.querySelectorAll('[data-station]'));
-    var video = demo.querySelector('[data-video]');
+    var tabsEls = Array.prototype.slice.call(demo.querySelectorAll('[data-demo-tab]'));
+    var videos = Array.prototype.slice.call(demo.querySelectorAll('[data-video]'));
     var covMedia = demo.querySelector('.cov-media');
     var download = demo.querySelector('[data-download]');
+    var pauseAll = function () { videos.forEach(function (v) { v.pause(); }); };
 
-    // Swap every [data-f] field and the player to the chosen broadcast.
+    // Swap every [data-f] field and both players to the chosen broadcast.
     var showStation = function (key) {
       var s = STATIONS[key]; if (!s) return;
       current = key;
-      video.pause();
+      pauseAll();
       demo.querySelectorAll('[data-f]').forEach(function (el) { el.textContent = s[el.dataset.f]; });
-      video.poster = 'beta/media/' + key + '.jpg';
-      video.querySelector('[data-src]').src = 'beta/media/' + key + '.mp4';
-      video.querySelector('[data-track]').src = 'beta/media/' + key + '.vtt';
-      video.load(); // pick up the new source; preload="none" keeps this from downloading yet
+      videos.forEach(function (v) {
+        v.poster = 'beta/media/' + key + '.jpg';
+        v.querySelector('[data-src]').src = 'beta/media/' + key + '.mp4';
+        v.querySelector('[data-track]').src = 'beta/media/' + key + '.vtt';
+        v.load(); // pick up the new source; preload="none" keeps this from downloading yet
+      });
       covMedia.classList.remove('is-playing');
       download.href = 'beta/media/' + key + '.mp4';
       picks.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.station === key)); });
     };
     picks.forEach(function (b) { b.addEventListener('click', function () { showStation(b.dataset.station); }); });
 
-    // "Play this passage": start the clip where the quoted transcript begins.
-    demo.querySelector('[data-jump]').addEventListener('click', function () {
-      var go = function () { video.currentTime = STATIONS[current].start; video.play(); };
-      if (video.readyState >= 1) go(); else { video.addEventListener('loadedmetadata', go, { once: true }); video.load(); }
-      covMedia.classList.add('is-playing');
+    var showTab = function (name) {
+      pauseAll();
+      tabsEls.forEach(function (t) {
+        var on = t.dataset.demoTab === name;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+    };
+    tabsEls.forEach(function (t, i) {
+      t.addEventListener('click', function () { showTab(t.dataset.demoTab); });
+      // Arrow keys move between tabs, as screen-reader users expect of a tab list.
+      t.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        var next = tabsEls[(i + (e.key === 'ArrowRight' ? 1 : tabsEls.length - 1)) % tabsEls.length];
+        next.focus(); showTab(next.dataset.demoTab);
+      });
     });
-    // A thumbnail with a big play button until the clip is started.
+
+    // "Play this passage": start the clip where the quoted transcript begins.
+    demo.querySelectorAll('[data-jump]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var v = demo.querySelector('[data-video="' + btn.dataset.jump + '"]');
+        var go = function () { v.currentTime = STATIONS[current].start; v.play(); };
+        if (v.readyState >= 1) go(); else { v.addEventListener('loadedmetadata', go, { once: true }); v.load(); }
+        if (btn.dataset.jump === 'coverage') covMedia.classList.add('is-playing');
+      });
+    });
+    // Coverage page: a thumbnail with a big play button until the clip is started.
     demo.querySelector('[data-cov-play]').addEventListener('click', function () {
       covMedia.classList.add('is-playing');
-      video.play(); video.focus();
+      var v = covMedia.querySelector('video'); v.play(); v.focus();
     });
-    video.addEventListener('play', function () { covMedia.classList.add('is-playing'); });
+    covMedia.querySelector('video').addEventListener('play', function () { covMedia.classList.add('is-playing'); });
+
+    // Links elsewhere on the page ("See an alert", "See a coverage page") open the right view.
+    document.querySelectorAll('[data-demo-open]').forEach(function (a) {
+      a.addEventListener('click', function () { showTab(a.dataset.demoOpen); });
+    });
   }
 
   // ---------- 2. Showreel ----------
@@ -160,5 +193,35 @@
       reel.focus();
     });
     reel.addEventListener('play', markPlaying);
+  }
+
+  // ---------- 4. Client logos ----------
+  var marquee = document.querySelector('[data-marquee]');
+  if (marquee) {
+    var toggle = document.querySelector('[data-marquee-toggle]');
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    // A second copy follows the first so the loop has no gap. It is hidden from screen readers
+    // and skipped by the Tab key, so each client is still only announced once.
+    var copy = marquee.querySelector('.wall').cloneNode(true);
+    copy.classList.add('wall-copy');
+    copy.setAttribute('aria-hidden', 'true');
+    copy.querySelectorAll('a').forEach(function (a) { a.tabIndex = -1; });
+    marquee.appendChild(copy);
+
+    var applyMotion = function () {
+      marquee.classList.toggle('is-moving', !reduced.matches);
+      marquee.scrollLeft = 0;
+      toggle.hidden = reduced.matches;
+    };
+    if (reduced.addEventListener) reduced.addEventListener('change', applyMotion);
+    applyMotion();
+
+    toggle.addEventListener('click', function () {
+      toggle.textContent = marquee.classList.toggle('is-paused') ? 'Play logos' : 'Pause logos';
+    });
+    // Tabbing to an off-screen logo makes the browser scroll the line; undo that afterwards.
+    marquee.addEventListener('focusout', function (e) {
+      if (!marquee.contains(e.relatedTarget) && !reduced.matches) marquee.scrollLeft = 0;
+    });
   }
 })();

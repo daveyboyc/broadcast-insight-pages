@@ -23,33 +23,51 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <!-- Header: logo only. The page is short enough to need no navigation. -->
+  <!-- Header: logo + one action only. The page is short, so section jump links were dropped. -->
   <header class="mast">
     <div class="wrap mast-row">
       <a class="logo" href="#main" aria-label="Broadcast Insight, back to top"><img src="assets/www.broadcastinsight.com/wordpress/wp-content/uploads/2015/08/logo.jpg" alt="Broadcast Insight" width="117" height="44"></a>
+      <a class="btn btn-dark" href="#product">See it in action</a>
     </div>
   </header>
 
   <main id="main">
-    <!-- What it did: one paragraph, the four steps in a line, and the showreel (19 MB, loads only when asked for). -->
-    <section class="hero" id="case">
+    <!-- Hero: the offer in one line, with the product itself (a coverage report and alert) as the visual. -->
+    <section class="hero">
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <span class="pill">TV &amp; radio monitoring · 2011–2018</span>
           <h1>Know the moment your story goes on air.</h1>
           <p class="lede">Broadcast Insight found TV and radio coverage for PR agencies and in-house comms teams: an alert when a mention aired, the audience it reached, and the clip, ready to share.</p>
-          <ol class="steps" aria-label="How it worked"><li>Monitor</li><li>Alert</li><li>Measure</li><li>Clip</li></ol>
-        </div>
-        <figure class="hero-reel">
-          <div class="reel">
-            <video data-reel controls playsinline preload="none" poster="beta/media/poster.jpg" aria-label="Paddy Power in Rome, campaign showreel">
-              <source src="beta/media/paddy-power.mp4" type="video/mp4">
-              <track kind="captions" srclang="en" label="English" src="beta/media/paddy-power.vtt">
-            </video>
-            <button type="button" class="reel-play" data-reel-play><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z"/></svg>Watch the showreel · 1:12</button>
+          <div class="actions">
+            <a class="btn btn-accent" href="#case">See the Paddy Power campaign</a>
+            <a class="btn btn-ghost" href="#clients">See who used it</a>
           </div>
-          <figcaption><strong>Who would be the next pope?</strong> Paddy Power took its betting board to Rome in February 2013. We tracked 1,219 TV mentions worldwide.</figcaption>
-        </figure>
+        </div>
+
+        <div class="hero-visual">
+          <div class="report" role="img" aria-label="A coverage report for Paddy Power listing three US broadcasts with viewers and clip lengths">
+            <div class="report-head"><strong>Coverage report · Paddy Power</strong><span>Feb 2013 · 1,219 mentions</span></div>
+            <div class="report-row report-cols" aria-hidden="true"><span>Broadcast</span><span>Viewers</span><span>Clip</span></div>
+            <div class="report-row is-active">
+              <span class="station"><img src="beta/media/wqad.jpg" alt="" width="56" height="42"><span><strong>WQAD · ABC</strong><small>Davenport, IA · 12 Feb 17:41</small></span></span>
+              <span class="num">30,522</span><span class="dur">00:34</span>
+            </div>
+            <div class="report-row">
+              <span class="station"><img src="beta/media/wway.jpg" alt="" width="56" height="42"><span><strong>WWAY · ABC</strong><small>Wilmington, NC · 12 Feb 17:56</small></span></span>
+              <span class="num">5,925</span><span class="dur">00:14</span>
+            </div>
+            <div class="report-row">
+              <span class="station"><img src="beta/media/wjbk.jpg" alt="" width="56" height="42"><span><strong>WJBK · FOX</strong><small>Detroit, MI · 18 Feb 04:19</small></span></span>
+              <span class="num">31,137</span><span class="dur">00:11</span>
+            </div>
+          </div>
+          <div class="alert-card" aria-hidden="true">
+            <span class="alert-top"><span>New alert</span><span>17:41:26</span></span>
+            <strong>ABC World News With Diane Sawyer</strong>
+            <em>“… taking bets. cardinal marc ouellet who would be the first north american pope …”</em>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -57,6 +75,10 @@
     <section class="clients" id="clients" aria-labelledby="clients-title">
       <div class="wrap">
         <h2 id="clients-title" class="eyebrow-title">Used by PR agencies, press offices, brands and public bodies</h2>
+      </div>
+      <!-- One moving line of logos. landing.js adds the seamless repeat and the pause button's behaviour;
+           without it (or with reduced motion) this is a single row that scrolls sideways. -->
+      <div class="marquee" data-marquee>
         <ul class="wall">
           <li><a href="https://www.paddypower.com/" target="_blank" rel="noopener noreferrer" title="Visit Paddy Power website"><img src="beta/marks/paddy.jpg" alt="Paddy Power" style="height:34px"></a></li>
           <li><a href="https://www.allianz.com/" target="_blank" rel="noopener noreferrer" title="Visit Allianz website"><img src="beta/marks/allianz.svg" alt="Allianz" style="height:30px"></a></li>
@@ -84,95 +106,176 @@
           <li><a href="https://www.doncaster.gov.uk/" target="_blank" rel="noopener noreferrer" title="Visit Doncaster Council website"><span class="word">Doncaster<small>Council</small></span></a></li>
         </ul>
       </div>
+      <button class="marquee-toggle" type="button" data-marquee-toggle hidden>Pause logos</button>
     </section>
 
-    <!-- The alert: the November 2014 Sky News email, in its original template and wording
-         (tour/alerts/sky-news.html). Its thumbnail image and clip link didn't survive, so the
-         thumbnail cell holds a stand-in; the caption says so. -->
-    <section class="example" id="alert" aria-labelledby="alert-title">
-      <div class="wrap example-grid">
-        <div class="example-copy">
-          <h2 id="alert-title">The alert</h2>
-          <p>When a mention aired, clients got an email with the channel, time and transcript.</p>
+
+    <!-- See it in action: the coverage report, the email alert and the coverage page, all on this page
+         (they used to live on the separate /tour/ page, without video). Built from the Paddy Power
+         campaign because its broadcasts survive as real clips. Picking a broadcast updates both
+         views; landing.js holds the per-broadcast data. -->
+    <section class="product" id="product" aria-labelledby="product-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">See it in action</span>
+          <h2 id="product-title">One mention, from alert to coverage page.</h2>
+          <p class="section-sub">Pick a broadcast from the report. See the email alert the client received, then the coverage page behind it, each with the clip.</p>
         </div>
-        <figure class="original-mail">
-          <div class="original-mail-chrome" aria-hidden="true"><span>Inbox</span><span>20 Nov 2014</span></div>
-          <div class="bi-alert">
-            <div class="bi-alert-title">BROADCAST ALERT</div>
-            <div class="bi-alert-row">
-              <div class="bi-alert-thumb">
-                <div class="bi-thumb" role="img" aria-label="Stand-in TV thumbnail: Professor Mischa Dohler of King’s College London on Sky News, 15:41">
-                  <img src="landing/thumb-studio-4x3.jpg" alt="">
-                  <span class="tv-play" aria-hidden="true"></span>
-                  <span class="tv-lower"><b>Prof. Mischa Dohler</b><span>King’s College London</span></span>
-                  <span class="bi-thumb-strip"><b>SKY NEWS</b><span>15:41</span></span>
-                </div>
-                <span class="bi-alert-play">(click to play)</span>
-              </div>
-              <div class="bi-alert-text">
-                <p><b>King’s College London on Sky News - U.K. National</b><br>11/20/2014 15:41:19<br>Sky News (News)</p>
-                <p>... Mischa Dohler is a Professor of Wireless Communications at King’s College London and joins us now. Let’s be very straightforward, this is not hacking, there is no technical expertise going on. Beyond browsing the web to find out which ...</p>
-              </div>
+        <div class="demo">
+          <div class="demo-report">
+            <div class="demo-report-head"><strong>Coverage report · Paddy Power</strong><span>Feb 2013</span></div>
+            <div class="demo-list" role="group" aria-label="Choose a broadcast">
+              <button type="button" class="demo-pick" data-station="wqad" aria-pressed="true">
+                <img src="beta/media/wqad.jpg" alt="" width="64" height="48">
+                <span class="demo-pick-text"><strong>WQAD · ABC</strong><small>Davenport, IA · 12 Feb · 17:41</small></span>
+                <span class="demo-pick-num">30,522<small>viewers</small></span>
+              </button>
+              <button type="button" class="demo-pick" data-station="wway" aria-pressed="false">
+                <img src="beta/media/wway.jpg" alt="" width="64" height="48">
+                <span class="demo-pick-text"><strong>WWAY · ABC</strong><small>Wilmington, NC · 12 Feb · 17:56</small></span>
+                <span class="demo-pick-num">5,925<small>viewers</small></span>
+              </button>
+              <button type="button" class="demo-pick" data-station="wjbk" aria-pressed="false">
+                <img src="beta/media/wjbk.jpg" alt="" width="64" height="48">
+                <span class="demo-pick-text"><strong>WJBK · FOX</strong><small>Detroit, MI · 18 Feb · 04:19</small></span>
+                <span class="demo-pick-num">31,137<small>viewers</small></span>
+              </button>
             </div>
-            <div class="bi-alert-foot">This is an Automated Alert Message - Please do not reply<br><span>Questions or Comments?</span></div>
+            <p class="demo-total"><strong>1,219</strong> TV mentions across the campaign</p>
           </div>
-          <figcaption>Original alert email, 20 November 2014. Recipient details are removed. The broadcast thumbnail and clip didn’t survive, so the thumbnail shown is a stand-in.</figcaption>
-        </figure>
+
+          <div class="demo-view">
+            <div class="demo-tabs" role="tablist" aria-label="View">
+              <button type="button" role="tab" id="tab-alert" aria-controls="panel-alert" aria-selected="true" data-demo-tab="alert">Email alert</button>
+              <button type="button" role="tab" id="tab-coverage" aria-controls="panel-coverage" aria-selected="false" tabindex="-1" data-demo-tab="coverage">Coverage page</button>
+            </div>
+
+            <!-- Email alert, as it arrived in the client's inbox -->
+            <article class="mail" id="panel-alert" role="tabpanel" aria-labelledby="tab-alert">
+              <header class="mail-head">
+                <div class="mail-from"><span class="mail-avatar" aria-hidden="true">BI</span><span><strong>Broadcast Insight alerts</strong><small data-f="sent">12 Feb 2013, 17:41</small></span></div>
+                <h3 class="mail-subject">Broadcast alert: Paddy Power on <span data-f="station">WQAD · ABC</span></h3>
+              </header>
+              <div class="mail-body">
+                <dl class="mail-facts">
+                  <div><dt>Monitored term</dt><dd>Paddy Power</dd></div>
+                  <div><dt>Programme</dt><dd data-f="programme">ABC World News With Diane Sawyer</dd></div>
+                  <div><dt>Station</dt><dd data-f="where">WQAD · ABC · Davenport, IA</dd></div>
+                  <div><dt>Aired</dt><dd data-f="aired">12 Feb 2013 · 17:41:26</dd></div>
+                </dl>
+                <div class="mail-clip">
+                  <video data-video="alert" controls playsinline preload="none" poster="beta/media/wqad.jpg" aria-label="Broadcast clip">
+                    <source data-src src="beta/media/wqad.mp4" type="video/mp4">
+                    <track data-track kind="captions" srclang="en" label="English" src="beta/media/wqad.vtt">
+                  </video>
+                  <div class="mail-transcript">
+                    <span class="mini-label">Transcript</span>
+                    <blockquote data-f="transcript">… taking bets. cardinal marc ouellet who would be the first north american pope. &gt;&gt; just ahead of cardinal …</blockquote>
+                    <button type="button" class="jump" data-jump="alert">Play this passage →</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Coverage page: the record behind the alert, with audience and the clip -->
+            <article class="cov" id="panel-coverage" role="tabpanel" aria-labelledby="tab-coverage" hidden>
+              <div class="cov-bar"><img src="assets/www.broadcastinsight.com/wordpress/wp-content/uploads/2015/08/logo.jpg" alt="Broadcast Insight" width="90" height="34"><span>Coverage</span></div>
+              <div class="cov-body">
+                <h3 class="cov-title" data-f="where">WQAD · ABC · Davenport, IA</h3>
+                <p class="cov-date" data-f="date">12 February 2013</p>
+                <div class="cov-media">
+                  <video data-video="coverage" controls playsinline preload="none" poster="beta/media/wqad.jpg" aria-label="Broadcast clip">
+                    <source data-src src="beta/media/wqad.mp4" type="video/mp4">
+                    <track data-track kind="captions" srclang="en" label="English" src="beta/media/wqad.vtt">
+                  </video>
+                  <button type="button" class="cov-play" data-cov-play aria-label="Play the clip"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z"/></svg></button>
+                </div>
+                <p class="cov-slot"><strong data-f="time">17:41:26</strong> <span data-f="programme">ABC World News With Diane Sawyer</span></p>
+                <ul class="cov-stats">
+                  <li><span>Audience</span><strong data-f="viewers">30,522</strong></li>
+                  <li><span>Clip length</span><strong data-f="length">00:34</strong></li>
+                  <li><span>Monitored term</span><strong>Paddy Power</strong></li>
+                </ul>
+                <p class="cov-transcript" data-f="transcript">… taking bets. cardinal marc ouellet who would be the first north american pope. &gt;&gt; just ahead of cardinal …</p>
+                <div class="cov-actions">
+                  <button type="button" class="btn btn-accent btn-sm" data-jump="coverage">Play this passage</button>
+                  <a class="btn btn-ghost btn-sm" data-download href="beta/media/wqad.mp4" download>Download clip</a>
+                </div>
+              </div>
+            </article>
+            <p class="demo-note">Rebuilt from the February 2013 monitoring report and recordings. Audience figures are the report’s local estimates. Transcripts keep the original automated transcription.</p>
+          </div>
+        </div>
+
+        <!-- A real coverage alert: the November 2014 Sky News email, in its original template and wording
+             (tour/alerts/sky-news.html). Its thumbnail image and clip link didn't survive, so the
+             thumbnail cell holds a stand-in built from the client's logo; the caption says so. -->
+        <div class="original">
+          <div class="original-copy">
+            <span class="eyebrow">A real coverage alert</span>
+            <h3>King’s College London on Sky News, as it landed in the inbox.</h3>
+            <p>This is an original alert email from November 2014, in its own layout and wording. A thumbnail of the broadcast sat beside the transcript, and a click played the clip.</p>
+          </div>
+          <figure class="original-mail">
+            <div class="original-mail-chrome" aria-hidden="true"><span>Inbox</span><span>20 Nov 2014</span></div>
+            <div class="bi-alert">
+              <div class="bi-alert-title">BROADCAST ALERT</div>
+              <div class="bi-alert-row">
+                <div class="bi-alert-thumb">
+                  <div class="bi-thumb" role="img" aria-label="Stand-in TV thumbnail: Professor Mischa Dohler of King’s College London on Sky News, 15:41">
+                    <img src="landing/thumb-studio-4x3.jpg" alt="">
+                    <span class="tv-play" aria-hidden="true"></span>
+                    <span class="tv-lower"><b>Prof. Mischa Dohler</b><span>King’s College London</span></span>
+                    <span class="bi-thumb-strip"><b>SKY NEWS</b><span>15:41</span></span>
+                  </div>
+                  <span class="bi-alert-play">(click to play)</span>
+                </div>
+                <div class="bi-alert-text">
+                  <p><b>King’s College London on Sky News - U.K. National</b><br>11/20/2014 15:41:19<br>Sky News (News)</p>
+                  <p>... Mischa Dohler is a Professor of Wireless Communications at King’s College London and joins us now. Let’s be very straightforward, this is not hacking, there is no technical expertise going on. Beyond browsing the web to find out which ...</p>
+                </div>
+              </div>
+              <div class="bi-alert-foot">This is an Automated Alert Message - Please do not reply<br><span>Questions or Comments?</span></div>
+            </div>
+            <figcaption>Original alert email, 20 November 2014. Recipient details are removed. The broadcast thumbnail and clip didn’t survive, so the thumbnail shown is a stand-in.</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
-    <!-- The coverage page, built from the Paddy Power campaign because its broadcasts survive as
-         real clips. Picking a broadcast updates the page; landing.js holds the per-broadcast data. -->
-    <section class="example" id="product" aria-labelledby="product-title">
-      <div class="wrap example-grid demo">
-        <div class="example-copy">
-          <h2 id="product-title">The coverage page</h2>
-          <p>Each broadcast had its own page with the audience, transcript and clip. Pick one from the Paddy Power campaign.</p>
-          <div class="demo-list" role="group" aria-label="Choose a broadcast">
-            <button type="button" class="demo-pick" data-station="wqad" aria-pressed="true">
-              <img src="beta/media/wqad.jpg" alt="" width="64" height="48">
-              <span class="demo-pick-text"><strong>WQAD · ABC</strong><small>Davenport, IA · 12 Feb · 17:41</small></span>
-              <span class="demo-pick-num">30,522<small>viewers</small></span>
-            </button>
-            <button type="button" class="demo-pick" data-station="wway" aria-pressed="false">
-              <img src="beta/media/wway.jpg" alt="" width="64" height="48">
-              <span class="demo-pick-text"><strong>WWAY · ABC</strong><small>Wilmington, NC · 12 Feb · 17:56</small></span>
-              <span class="demo-pick-num">5,925<small>viewers</small></span>
-            </button>
-            <button type="button" class="demo-pick" data-station="wjbk" aria-pressed="false">
-              <img src="beta/media/wjbk.jpg" alt="" width="64" height="48">
-              <span class="demo-pick-text"><strong>WJBK · FOX</strong><small>Detroit, MI · 18 Feb · 04:19</small></span>
-              <span class="demo-pick-num">31,137<small>viewers</small></span>
-            </button>
+    <section class="how" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">How it worked</span>
+          <h2 id="how-title">From a mention on air to a clip in your inbox.</h2>
+        </div>
+        <ol class="steps">
+          <li><span class="step-no">01</span><h3>Monitor</h3><p>Analysts tracked TV and radio for your brand, spokespeople and campaigns.</p></li>
+          <li><span class="step-no">02</span><h3>Alert</h3><p>An email the moment a mention aired: channel, programme, time and transcript extract.</p></li>
+          <li><span class="step-no">03</span><h3>Measure</h3><p>Coverage reports with audience estimates for every broadcast, ready for the client.</p></li>
+          <li><span class="step-no">04</span><h3>Clip</h3><p>Order the broadcasts that mattered and get downloadable clips to share.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Case study: the strongest proof point. The showreel loads only when asked for (19 MB). -->
+    <section class="case" id="case" aria-labelledby="case-title">
+      <div class="wrap case-grid">
+        <div class="case-copy">
+          <span class="eyebrow eyebrow-light">Case study · Paddy Power · Feb 2013</span>
+          <h2 id="case-title">Who would be the next pope?</h2>
+          <p>Paddy Power took its betting board to Rome. ABC News stopped to ask about the odds, and we tracked the story across two trips to the Vatican.</p>
+          <div class="stats">
+            <div><strong>1,219</strong><span>TV mentions worldwide</span></div>
+            <div><strong>2</strong><span>trips · 583 + 636 mentions</span></div>
           </div>
         </div>
-        <div>
-          <article class="cov" id="panel-coverage">
-            <div class="cov-bar"><img src="assets/www.broadcastinsight.com/wordpress/wp-content/uploads/2015/08/logo.jpg" alt="Broadcast Insight" width="90" height="34"><span>Coverage</span></div>
-            <div class="cov-body">
-              <h3 class="cov-title" data-f="where">WQAD · ABC · Davenport, IA</h3>
-              <p class="cov-date" data-f="date">12 February 2013</p>
-              <div class="cov-media">
-                <video data-video="coverage" controls playsinline preload="none" poster="beta/media/wqad.jpg" aria-label="Broadcast clip">
-                  <source data-src src="beta/media/wqad.mp4" type="video/mp4">
-                  <track data-track kind="captions" srclang="en" label="English" src="beta/media/wqad.vtt">
-                </video>
-                <button type="button" class="cov-play" data-cov-play aria-label="Play the clip"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z"/></svg></button>
-              </div>
-              <p class="cov-slot"><strong data-f="time">17:41:26</strong> <span data-f="programme">ABC World News With Diane Sawyer</span></p>
-              <ul class="cov-stats">
-                <li><span>Audience</span><strong data-f="viewers">30,522</strong></li>
-                <li><span>Clip length</span><strong data-f="length">00:34</strong></li>
-                <li><span>Monitored term</span><strong>Paddy Power</strong></li>
-              </ul>
-              <p class="cov-transcript" data-f="transcript">… taking bets. cardinal marc ouellet who would be the first north american pope. &gt;&gt; just ahead of cardinal …</p>
-              <div class="cov-actions">
-                <button type="button" class="btn btn-accent btn-sm" data-jump="coverage">Play this passage</button>
-                <a class="btn btn-ghost btn-sm" data-download href="beta/media/wqad.mp4" download>Download clip</a>
-              </div>
-            </div>
-          </article>
-          <p class="demo-note">Rebuilt from the February 2013 monitoring report and recordings. Audience figures are the report’s local estimates. Transcripts keep the original automated transcription.</p>
+        <div class="reel">
+          <video data-reel controls playsinline preload="none" poster="beta/media/poster.jpg" aria-label="Paddy Power in Rome, campaign showreel">
+            <source src="beta/media/paddy-power.mp4" type="video/mp4">
+            <track kind="captions" srclang="en" label="English" src="beta/media/paddy-power.vtt">
+          </video>
+          <button type="button" class="reel-play" data-reel-play><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z"/></svg>Watch the showreel · 1:12</button>
         </div>
       </div>
     </section>
@@ -182,8 +285,8 @@
     <section class="site" id="site" aria-labelledby="site-title">
       <div class="wrap wrap-narrow">
         <div class="section-head">
-          <h2 id="site-title">The original site</h2>
-          <p>The 2018 website, restored. Click around, or expand it.</p>
+          <span class="eyebrow">The original site</span>
+          <h2 id="site-title">Step inside broadcastinsight.com, as it was in 2018.</h2>
         </div>
         <div class="browser-slot">
           <div class="browser" data-browser>
@@ -206,6 +309,42 @@
             <button type="button" class="tab" data-page="itv-yorkshire-west.html" aria-pressed="false">Coverage page</button>
             <button type="button" class="tab" data-page="quote.html" aria-pressed="false">Demo request</button>
           </div>
+          <p class="hint">The site works as it did. Click around, or expand it.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="stories" aria-label="More examples">
+      <div class="wrap story-grid">
+        <article class="story">
+          <span class="story-meta">Taylor Herring · 2017</span>
+          <h3>One campaign, five clips.</h3>
+          <p>From our coverage report, the agency picked five broadcasts across BBC London News, BBC Radio 5 Live, BBC Radio 2 and talkRADIO.</p>
+        </article>
+        <article class="story">
+          <span class="story-meta">Sky News alert · 2014</span>
+          <h3>The alert that landed in the inbox.</h3>
+          <p>Clients saw when a mention aired and read the extract without opening a dashboard.</p>
+          <a href="#product" data-demo-open="alert">See an alert →</a>
+        </article>
+        <article class="story">
+          <span class="story-meta">ABTA · ITV Yorkshire</span>
+          <h3>The record behind a mention.</h3>
+          <p>Broadcast time, audience figures and clip ordering on one coverage page.</p>
+          <a href="#product" data-demo-open="coverage">See a coverage page →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Closing call to action: restates the offer and repeats the one action, SaaS-style. -->
+    <section class="closer" aria-labelledby="closer-title">
+      <div class="wrap closer-inner">
+        <span class="eyebrow">Broadcast Insight · 2011–2018</span>
+        <h2 id="closer-title">Every mention found. Every audience counted. Every clip delivered.</h2>
+        <p>TV and radio monitoring for PR agencies, press offices and public bodies.</p>
+        <div class="actions actions-center">
+          <a class="btn btn-accent" href="#product">See it in action</a>
+          <a class="btn btn-ghost" href="#case">Watch the showreel</a>
         </div>
       </div>
     </section>

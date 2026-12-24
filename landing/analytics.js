@@ -88,6 +88,9 @@
     if (!el) return;
     const data = el.dataset;
     if (data.station) track('bi_station_selected', { station: data.station });
+    if (data.demoTab || data.demoOpen) {
+      track('bi_demo_tab_selected', { tab: data.demoTab || data.demoOpen, station: station() });
+    }
     if (el.hasAttribute('data-download')) track('bi_download_clicked', { station: station() });
     if (data.page) track('bi_archive_tab_selected', { page: data.page });
     if (el.hasAttribute('data-expand') && el.getAttribute('aria-pressed') === 'true') {
