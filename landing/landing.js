@@ -156,7 +156,7 @@
   var reelPlay = document.querySelector('[data-reel-play]');
   if (reel && reelPlay) {
     reel.controls = false; // the poster has its own button; native controls appear once it plays
-    var markPlaying = function () { reel.controls = true; reel.closest('.stage').classList.add('is-playing'); };
+    var markPlaying = function () { reel.controls = true; reel.closest('.reel').classList.add('is-playing'); };
     reelPlay.addEventListener('click', function () {
       markPlaying();
       var p = reel.play();

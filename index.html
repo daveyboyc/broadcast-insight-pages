@@ -16,8 +16,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="landing/landing.css?v=10">
-  <script defer src="landing/landing.js?v=8"></script>
+  <link rel="stylesheet" href="landing/landing.css?v=11">
+  <script defer src="landing/landing.js?v=9"></script>
   <script defer src="landing/analytics.js"></script>
 </head>
 <body>
@@ -26,35 +26,43 @@
   <header class="mast">
     <div class="wrap mast-row">
       <a class="logo" href="#main" aria-label="Broadcast Insight, back to top"><img src="assets/www.broadcastinsight.com/wordpress/wp-content/uploads/2015/08/logo.jpg" alt="Broadcast Insight" width="117" height="44"></a>
-      <nav class="nav" aria-label="Sections"><a href="#alert">Alert</a><a href="#product">Coverage</a><a href="#site">Original site</a></nav>
+      <nav class="nav" aria-label="Sections"><a href="#alert">Alert</a><a href="#product">Coverage</a><a href="#case">Showreel</a><a href="#site">Original site</a></nav>
     </div>
   </header>
 
   <main id="main">
-    <!-- What it did, over the showreel (19 MB, loads only when asked for) with an alert laid on top. -->
-    <section class="hero" id="case">
-      <div class="wrap">
-        <div class="hero-copy">
+    <!-- What it did, beside the real thing: the November 2014 Sky News email in its original template
+         and wording. Its thumbnail and clip didn't survive, so the thumbnail is a stand-in; the caption says so. -->
+    <section class="hero" id="alert">
+      <div class="wrap hero-grid">
+        <div>
           <h1>Know the moment your story goes on air.</h1>
-          <div>
-            <p class="lede">From 2011 to 2018, Broadcast Insight found TV and radio coverage for PR agencies and in-house comms teams: an alert when a mention aired, the audience it reached, and the clip, ready to share.</p>
-            <div class="actions"><a class="btn btn-ink" href="#alert">See how it worked</a><a class="btn btn-line" href="#site">Visit the original site</a></div>
-          </div>
+          <p class="lede">From 2011 to 2018, Broadcast Insight found TV and radio coverage for PR agencies and in-house comms teams: an alert when a mention aired, the audience it reached, and the clip, ready to share.</p>
+          <div class="actions"><a class="btn btn-ink" href="#product">See a coverage page</a><a class="btn btn-line" href="#case">Watch the showreel</a></div>
         </div>
-        <div class="stage">
-          <div class="reel">
-            <video data-reel controls playsinline preload="none" poster="beta/media/poster.jpg" aria-label="Paddy Power in Rome, campaign showreel">
-              <source src="beta/media/paddy-power.mp4" type="video/mp4">
-              <track kind="captions" srclang="en" label="English" src="beta/media/paddy-power.vtt">
-            </video>
-            <button type="button" class="reel-play" data-reel-play><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z"/></svg>Watch the showreel · 1:12</button>
+        <figure class="original-mail">
+          <div class="original-mail-chrome" aria-hidden="true"><span>Inbox</span><span>20 Nov 2014</span></div>
+          <div class="bi-alert">
+            <div class="bi-alert-title">BROADCAST ALERT</div>
+            <div class="bi-alert-row">
+              <div class="bi-alert-thumb">
+                <div class="bi-thumb" role="img" aria-label="Stand-in TV thumbnail: Professor Mischa Dohler of King’s College London on Sky News, 15:41">
+                  <img src="landing/thumb-studio-4x3.jpg" alt="">
+                  <span class="tv-play" aria-hidden="true"></span>
+                  <span class="tv-lower"><b>Prof. Mischa Dohler</b><span>King’s College London</span></span>
+                  <span class="bi-thumb-strip"><b>SKY NEWS</b><span>15:41</span></span>
+                </div>
+                <span class="bi-alert-play">(click to play)</span>
+              </div>
+              <div class="bi-alert-text">
+                <p><b>King’s College London on Sky News - U.K. National</b><br>11/20/2014 15:41:19<br>Sky News (News)</p>
+                <p>... Mischa Dohler is a Professor of Wireless Communications at King’s College London and joins us now. Let’s be very straightforward, this is not hacking, there is no technical expertise going on. Beyond browsing the web to find out which ...</p>
+              </div>
+            </div>
+            <div class="bi-alert-foot">This is an Automated Alert Message - Please do not reply<br><span>Questions or Comments?</span></div>
           </div>
-          <div class="ping" aria-hidden="true">
-            <span class="ping-top"><b>New alert</b><span>17:41:26</span></span>
-            <strong>ABC World News With Diane Sawyer</strong>
-            <p>“… taking bets. cardinal marc ouellet who would be the first north american pope …”</p>
-          </div>
-        </div>
+          <figcaption>Original alert email, 20 November 2014. Recipient details are removed. The broadcast thumbnail and clip didn’t survive, so the thumbnail shown is a stand-in.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -96,52 +104,6 @@
 
     <section class="work" aria-label="How it worked">
       <div class="wrap tiles">
-        <!-- The November 2014 Sky News email, in its original template and wording. Its thumbnail
-             and clip didn't survive, so the thumbnail is a stand-in; the caption says so. -->
-        <article class="tile tile-alert" id="alert">
-          <div class="tile-copy">
-            <h2>An alert when you were on air</h2>
-            <p>The channel, the time and the words, by email. This one reached King’s College London in 2014.</p>
-          </div>
-          <figure class="original-mail">
-          <div class="original-mail-chrome" aria-hidden="true"><span>Inbox</span><span>20 Nov 2014</span></div>
-          <div class="bi-alert">
-            <div class="bi-alert-title">BROADCAST ALERT</div>
-            <div class="bi-alert-row">
-              <div class="bi-alert-thumb">
-                <div class="bi-thumb" role="img" aria-label="Stand-in TV thumbnail: Professor Mischa Dohler of King’s College London on Sky News, 15:41">
-                  <img src="landing/thumb-studio-4x3.jpg" alt="">
-                  <span class="tv-play" aria-hidden="true"></span>
-                  <span class="tv-lower"><b>Prof. Mischa Dohler</b><span>King’s College London</span></span>
-                  <span class="bi-thumb-strip"><b>SKY NEWS</b><span>15:41</span></span>
-                </div>
-                <span class="bi-alert-play">(click to play)</span>
-              </div>
-              <div class="bi-alert-text">
-                <p><b>King’s College London on Sky News - U.K. National</b><br>11/20/2014 15:41:19<br>Sky News (News)</p>
-                <p>... Mischa Dohler is a Professor of Wireless Communications at King’s College London and joins us now. Let’s be very straightforward, this is not hacking, there is no technical expertise going on. Beyond browsing the web to find out which ...</p>
-              </div>
-            </div>
-            <div class="bi-alert-foot">This is an Automated Alert Message - Please do not reply<br><span>Questions or Comments?</span></div>
-          </div>
-          <figcaption>Original alert email, 20 November 2014. Recipient details are removed. The broadcast thumbnail and clip didn’t survive, so the thumbnail shown is a stand-in.</figcaption>
-        </figure>
-        </article>
-
-        <article class="tile tile-campaign">
-          <h2>Who would be the next pope?</h2>
-          <p>Paddy Power took its betting board to Rome in February 2013. We tracked the story across two trips.</p>
-          <div class="count"><strong>1,219</strong><span>TV mentions worldwide</span></div>
-          <div class="split" role="img" aria-label="583 mentions on one trip, 636 on the other"><span style="flex:583">583</span><span style="flex:636">636</span></div>
-          <small>Mentions per trip</small>
-        </article>
-
-        <article class="tile tile-clips">
-          <h2>Clips worth sharing</h2>
-          <p>From one 2017 coverage report, Taylor Herring picked five broadcasts to keep, across:</p>
-          <ul><li>BBC London News</li><li>BBC Radio 5 Live</li><li>BBC Radio 2</li><li>talkRADIO</li></ul>
-        </article>
-
         <!-- Built from the Paddy Power campaign because its broadcasts survive as real clips.
              Picking a broadcast updates the page; landing.js holds the per-broadcast data. -->
         <article class="tile tile-coverage demo" id="product">
@@ -197,6 +159,32 @@
           </article>
             <p class="demo-note">Rebuilt from the February 2013 monitoring report and recordings. Audience figures are the report’s local estimates. Transcripts keep the original automated transcription.</p>
           </div>
+        </article>
+
+        <!-- The campaign behind those broadcasts. The showreel (19 MB) loads only when asked for. -->
+        <article class="tile tile-campaign" id="case">
+          <div class="tile-copy">
+            <h2>Who would be the next pope?</h2>
+            <p>Paddy Power took its betting board to Rome in February 2013. We tracked the story across two trips.</p>
+            <div class="count"><strong>1,219</strong><span>TV mentions worldwide</span></div>
+            <div class="split" role="img" aria-label="583 mentions on one trip, 636 on the other"><span style="flex:583">583</span><span style="flex:636">636</span></div>
+            <small>Mentions per trip</small>
+          </div>
+          <div class="reel">
+            <video data-reel controls playsinline preload="none" poster="beta/media/poster.jpg" aria-label="Paddy Power in Rome, campaign showreel">
+              <source src="beta/media/paddy-power.mp4" type="video/mp4">
+              <track kind="captions" srclang="en" label="English" src="beta/media/paddy-power.vtt">
+            </video>
+            <button type="button" class="reel-play" data-reel-play><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z"/></svg>Watch the showreel · 1:12</button>
+          </div>
+        </article>
+
+        <article class="tile tile-clips">
+          <div class="tile-copy">
+            <h2>Clips worth sharing</h2>
+            <p>From one 2017 coverage report, Taylor Herring picked five broadcasts to keep.</p>
+          </div>
+          <ul><li>BBC London News</li><li>BBC Radio 5 Live</li><li>BBC Radio 2</li><li>talkRADIO</li></ul>
         </article>
       </div>
     </section>
