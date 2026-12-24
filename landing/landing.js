@@ -3,7 +3,8 @@
       1280px desktop width and scaled to fit, with back / reload / page tabs and an expand mode.
    2. The showreel: a poster with one play button; the 19 MB video only loads once asked for.
    3. "See it in action": pick a broadcast from the report, then view its email alert or its
-      coverage page, each with the playable clip. */
+      coverage page, each with the playable clip.
+   4. Client logos: one continuously moving line, with a pause button. */
 (function () {
   'use strict';
 
@@ -192,5 +193,35 @@
       reel.focus();
     });
     reel.addEventListener('play', markPlaying);
+  }
+
+  // ---------- 4. Client logos ----------
+  var marquee = document.querySelector('[data-marquee]');
+  if (marquee) {
+    var toggle = document.querySelector('[data-marquee-toggle]');
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    // A second copy follows the first so the loop has no gap. It is hidden from screen readers
+    // and skipped by the Tab key, so each client is still only announced once.
+    var copy = marquee.querySelector('.wall').cloneNode(true);
+    copy.classList.add('wall-copy');
+    copy.setAttribute('aria-hidden', 'true');
+    copy.querySelectorAll('a').forEach(function (a) { a.tabIndex = -1; });
+    marquee.appendChild(copy);
+
+    var applyMotion = function () {
+      marquee.classList.toggle('is-moving', !reduced.matches);
+      marquee.scrollLeft = 0;
+      toggle.hidden = reduced.matches;
+    };
+    if (reduced.addEventListener) reduced.addEventListener('change', applyMotion);
+    applyMotion();
+
+    toggle.addEventListener('click', function () {
+      toggle.textContent = marquee.classList.toggle('is-paused') ? 'Play logos' : 'Pause logos';
+    });
+    // Tabbing to an off-screen logo makes the browser scroll the line; undo that afterwards.
+    marquee.addEventListener('focusout', function (e) {
+      if (!marquee.contains(e.relatedTarget) && !reduced.matches) marquee.scrollLeft = 0;
+    });
   }
 })();
