@@ -17,8 +17,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="home.css?v=1">
-  <script defer src="home.js?v=1"></script>
+  <link rel="stylesheet" href="home.css?v=2">
+  <script defer src="home.js?v=2"></script>
   <script defer src="../landing/analytics.js"></script>
 </head>
 <body>
@@ -58,6 +58,10 @@
     <section class="clients" id="clients" aria-labelledby="clients-title">
       <div class="wrap">
         <h2 id="clients-title" class="eyebrow-title">Used by PR agencies, press offices, brands and public bodies</h2>
+      </div>
+      <!-- One moving line of logos, as on the homepage. home.js adds the seamless repeat and the pause
+           button; without it (or with reduced motion) this is a single row that scrolls sideways. -->
+      <div class="marquee" data-marquee>
         <ul class="wall">
           <li><a href="https://www.paddypower.com/" target="_blank" rel="noopener noreferrer" title="Visit Paddy Power website"><img src="marks/paddy.jpg" alt="Paddy Power" style="height:34px"></a></li>
           <li><a href="https://www.allianz.com/" target="_blank" rel="noopener noreferrer" title="Visit Allianz website"><img src="marks/allianz.svg" alt="Allianz" style="height:30px"></a></li>
@@ -85,6 +89,7 @@
           <li><a href="https://www.doncaster.gov.uk/" target="_blank" rel="noopener noreferrer" title="Visit Doncaster Council website"><span class="word">Doncaster<small>Council</small></span></a></li>
         </ul>
       </div>
+      <button class="marquee-toggle" type="button" data-marquee-toggle hidden>Pause logos</button>
     </section>
 
     <!-- The alert: the November 2014 Sky News email, in its original template and wording
