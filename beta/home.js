@@ -130,11 +130,13 @@
       video.querySelector('[data-track]').src = 'media/' + key + '.vtt';
       video.load(); // pick up the new source; preload="none" keeps this from downloading yet
       covMedia.classList.remove('is-playing');
+      video.controls = false;
       download.href = 'media/' + key + '.mp4';
       picks.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.station === key)); });
     };
     picks.forEach(function (b) { b.addEventListener('click', function () { showStation(b.dataset.station); }); });
 
+    video.controls = false; // same as the showreel: one play button until the clip starts
     // "Play this passage": start the clip where the quoted transcript begins.
     demo.querySelector('[data-jump]').addEventListener('click', function () {
       var go = function () { video.currentTime = STATIONS[current].start; video.play(); };
@@ -146,14 +148,15 @@
       covMedia.classList.add('is-playing');
       video.play(); video.focus();
     });
-    video.addEventListener('play', function () { covMedia.classList.add('is-playing'); });
+    video.addEventListener('play', function () { video.controls = true; covMedia.classList.add('is-playing'); });
   }
 
   // ---------- 2. Showreel ----------
   var reel = document.querySelector('[data-reel]');
   var reelPlay = document.querySelector('[data-reel-play]');
   if (reel && reelPlay) {
-    var markPlaying = function () { reel.parentElement.classList.add('is-playing'); };
+    reel.controls = false; // the poster has its own button; native controls appear once it plays
+    var markPlaying = function () { reel.controls = true; reel.closest('.reel').classList.add('is-playing'); };
     reelPlay.addEventListener('click', function () {
       markPlaying();
       var p = reel.play();
