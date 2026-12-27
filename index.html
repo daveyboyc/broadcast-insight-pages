@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="landing/landing.css?v=11">
+  <link rel="stylesheet" href="landing/landing.css?v=12">
   <script defer src="landing/landing.js?v=8"></script>
   <script defer src="landing/analytics.js"></script>
 </head>
@@ -38,21 +38,60 @@
           <p class="lede">From 2011 to 2018, Broadcast Insight found TV and radio coverage for PR agencies and in-house comms teams: an alert when a mention aired, the audience it reached, and the clip, ready to share.</p>
           <div class="actions"><a class="btn btn-ink" href="#product">See a coverage page</a><a class="btn btn-line" href="#case">Watch the showreel</a></div>
         </div>
-        <figure class="alert-examples">
-          <article class="bi-alert">
-            <header><span>Broadcast alert</span><time datetime="2017-02-26T15:52:49Z">26 Feb 2017 · 15:52:49</time></header>
-            <h2>UK Space Agency</h2>
-            <p class="broadcast-source">Sky News · Week in Review</p>
-            <p>“… <mark>Tim Peake</mark> has excited a lot of people when he was on the space station, he is going back. …”</p>
-          </article>
-          <article class="bi-alert">
-            <header><span>Broadcast alert</span><time datetime="2017-03-20T04:01:24Z">20 Mar 2017 · 04:01:24</time></header>
-            <h2>Global Teacher Prize</h2>
-            <p class="broadcast-source">BBC News 24 · BBC News</p>
-            <p>“… we meet the canadian who's scooped the $1 million <mark>Global teacher prize</mark>.”</p>
-          </article>
-          <figcaption>Excerpts from two 2017 alert emails. Automated transcripts shown as received.</figcaption>
-        </figure>
+        <fieldset class="alert-examples">
+          <legend>Original broadcast alerts</legend>
+          <input type="radio" id="show-peake" name="example" aria-controls="mail-peake"><label for="show-peake">UK Space Agency</label>
+          <input type="radio" id="show-prize" name="example" checked aria-controls="mail-prize"><label for="show-prize">Global Teacher Prize</label>
+          <input type="radio" id="show-southbank" name="example" aria-controls="mail-southbank"><label for="show-southbank">Southbank Centre</label>
+          <figure class="original-mail" id="mail-peake">
+            <div class="bi-alert">
+              <div class="bi-alert-title">BROADCAST ALERT</div>
+              <div class="bi-alert-row">
+                <a href="https://www.youtube.com/watch?v=1AUnwlGsxbY" target="_blank" rel="noopener noreferrer" class="bi-alert-thumb">
+                  <span><img src="landing/peake.jpg" alt="Tim Peake on the International Space Station"></span>
+                  (play related video)
+                </a>
+                <div><p><b>UK Space Agency on Sky News - U.K. National<br>02/26/2017 15:52:49</b><br>Week in Review</p>
+                  <p>... be Wales, could be Scotland. Put up satellites and Tim Peake has excited a lot of people when he was on the space station, he is going back. Richard Branson talks about selling space flights, although they never  ...</p>
+                </div>
+              </div>
+              <div class="bi-alert-foot">This is an Automated Alert Message - Please do not reply<br><span>Questions or Comments?</span></div>
+            </div>
+            <figcaption>Related video of Tim Peake aboard the ISS. The Sky News clip is unavailable.</figcaption>
+          </figure>
+          <figure class="original-mail" id="mail-prize">
+            <div class="bi-alert">
+              <div class="bi-alert-title">BROADCAST ALERT</div>
+              <div class="bi-alert-row">
+                <a href="https://archive.org/details/BBCNEWS_20170320_040000_BBC_News/start/50/end/80" target="_blank" rel="noopener noreferrer" class="bi-alert-thumb">
+                  <span><img src="landing/prize.jpg" alt="Global Teacher Prize ceremony on BBC News"></span>
+                  (click to play)
+                </a>
+                <div><p><b>Global teacher prize on BBC News 24 - U.K. National<br>03/20/2017 04:01:24</b><br>BBC News (News)</p>
+                  <p>... we meet the canadian who's scooped the $1 million <b>Global teacher prize</b>. hello. one month on from the renewed offensive to finally re-take iraq's second city from so-called islamic state - we have a special report on the plight of the civilians of mosul. many thousands have fled the fighting. but half a million people ...</p>
+                </div>
+              </div>
+              <div class="bi-alert-foot">This is an Automated Alert Message - Please do not reply<br><span>Questions or Comments?</span></div>
+            </div>
+            <figcaption>BBC News, 20 March 2017 · Broadcast archived by the Internet Archive.</figcaption>
+          </figure>
+          <figure class="original-mail" id="mail-southbank">
+            <div class="bi-alert">
+              <div class="bi-alert-title">BROADCAST ALERT</div>
+              <div class="bi-alert-row">
+                <a href="https://archive.org/details/BBCNEWS_20170308_060000_Breakfast/start/1720/end/1760" target="_blank" rel="noopener noreferrer" class="bi-alert-thumb">
+                  <span><img src="landing/southbank.jpg" alt="Southbank Centre on BBC Breakfast"></span>
+                  (click to play)
+                </a>
+                <div><p><b>Southbank Centre on BBC News 24 - U.K. National<br>03/08/2017 06:28:48</b><br>Breakfast</p>
+                  <p>... city hall wants more powers to encourage similar low-pollution technology. the artistic director of the <b>Southbank Centre</b> has been shortlisted for the veuve cliquot social purpose award, which recognises businesswomen with a social conscience. jude kelly took over at the arts venue in 2005, and founded the women of the world festival, which celebrates the achievement ...</p>
+                </div>
+              </div>
+              <div class="bi-alert-foot">This is an Automated Alert Message - Please do not reply<br><span>Questions or Comments?</span></div>
+            </div>
+            <figcaption>BBC Breakfast, 8 March 2017 · Broadcast archived by the Internet Archive.</figcaption>
+          </figure>
+        </fieldset>
       </div>
     </section>
 
